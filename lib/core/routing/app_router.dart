@@ -4,6 +4,7 @@ import '../../features/authentication/presentation/screens/sign_up_screen.dart';
 import '../../features/authentication/presentation/screens/login_screen.dart';
 import '../../features/home/presentation/screens/app_shell.dart';
 import '../../features/meal_analysis/presentation/pages/meal_analysis_page.dart';
+import '../../features/notifications/presentation/screens/notifications_screen.dart';
 import '../../features/nutrition_profile/presentation/pages/info_completion_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/onboarding/presentation/pages/splash_screen.dart';
@@ -84,6 +85,12 @@ class AppRouter {
             analysisId: arguments.analysisId,
             userId: arguments.userId,
           ),
+        );
+
+      case RouteNames.notifications:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const NotificationsScreen(),
         );
 
       default:

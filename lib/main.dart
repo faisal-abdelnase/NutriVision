@@ -1,6 +1,7 @@
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:dio/dio.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
@@ -13,6 +14,7 @@ import 'core/di/ai_coach_injection.dart';
 import 'core/di/dashboard_injection.dart';
 import 'core/di/meal_analysis_injection.dart';
 import 'core/di/meal_tracking_injection.dart';
+import 'core/di/notifications_injection.dart';
 import 'core/di/nutrition_profile_injection.dart';
 import 'core/di/nutrition_context_di.dart';
 import 'core/di/onboarding_injection.dart';
@@ -20,10 +22,13 @@ import 'core/di/profile_injection.dart';
 import 'core/di/progress_di.dart';
 import 'core/di/recipes_di.dart';
 import 'core/logging/ai_coach_diagnostics.dart';
+import 'core/notifications/notification_service.dart';
+import 'features/notifications/presentation/cubit/notifications_cubit.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
   if (kIsWeb) {
     if (kDebugMode) {
@@ -74,6 +79,13 @@ Future<void> main() async {
       ),
     ),
   );
+
+  registerNotificationsDependencies();
+
+  await serviceLocator<NotificationService>().init(
+  onForegroundMessage: (m) =>
+      serviceLocator<NotificationsCubit>().saveFcmMessage(m),
+);
 
   registerDashboardDependencies();
   registerProfileDependencies();

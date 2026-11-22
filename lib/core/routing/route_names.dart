@@ -10,4 +10,5 @@ class RouteNames {
   static const String mealAnalysis = '/meal-analysis';
   static const String dashboard = '/dashboard';
   static const String infoCompletion = '/infoCompletion';
+  static const notifications = '/notifications';
 }

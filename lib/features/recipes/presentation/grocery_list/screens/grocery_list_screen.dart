@@ -153,6 +153,7 @@ class _GroceryListView extends StatelessWidget {
             ],
           ),
           floatingActionButton: FloatingActionButton.extended(
+            heroTag: "GroceryListAddItemButton",
             onPressed: () => _addItem(context),
             icon: const Icon(Icons.add),
             label: const Text('Add item'),

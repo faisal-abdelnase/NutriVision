@@ -72,6 +72,7 @@ class _DashboardViewState extends State<DashboardView>
     return Scaffold(
       appBar: desktop ? null : const DashboardAppBar(),
       floatingActionButton: FloatingActionButton(
+        heroTag: "DashboardRefreshButton",
         onPressed: () {
           context.read<DashboardCubit>().refreshDashboard(
             userId: widget.userId,

@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
+import 'package:nutri_vision/features/notifications/presentation/screens/notifications_screen.dart';
 import 'package:nutri_vision/features/recipes/presentation/grocery_list/screens/grocery_list_screen.dart';
 import '../../../../core/adaptive/adaptive_navigation.dart';
 import '../../../../core/adaptive/adaptive_scaffold.dart';
@@ -90,6 +91,11 @@ class _AppShellState extends State<AppShell> {
         selectedIcon: Icons.list_alt,
         label: context.tr('grocery List'),
       ),
+      AdaptiveNavItem(
+        icon: Icons.notifications_outlined,
+        selectedIcon: Icons.notifications,
+        label: context.tr('Notification'),
+      ),
 
       AdaptiveNavItem(
         icon: Icons.person,
@@ -156,6 +162,7 @@ class _AppShellState extends State<AppShell> {
             AiCoachPage(userId: uid),
             CreateRecipeScreen(),
             GroceryListScreen(),
+            NotificationsScreen(),
             ProfileScreen(),
             SettingsScreen(),
           ],

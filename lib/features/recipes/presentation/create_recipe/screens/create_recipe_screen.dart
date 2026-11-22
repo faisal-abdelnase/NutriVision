@@ -86,17 +86,17 @@ class _CreateRecipeViewState extends State<_CreateRecipeView> {
     );
   }
 
-  void _scrollToResult() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final ctx = _resultKey.currentContext;
-      if (ctx != null) {
-        Scrollable.ensureVisible(
-          ctx,
-          duration: const Duration(milliseconds: 300),
-        );
-      }
-    });
-  }
+  // void _scrollToResult() {
+  //   WidgetsBinding.instance.addPostFrameCallback((_) {
+  //     final ctx = _resultKey.currentContext;
+  //     if (ctx != null) {
+  //       Scrollable.ensureVisible(
+  //         ctx,
+  //         duration: const Duration(milliseconds: 300),
+  //       );
+  //     }
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -176,7 +176,7 @@ class _CreateRecipeViewState extends State<_CreateRecipeView> {
                   title: 'Your goal',
                   child: OptionChips(
                     options: _goals,
-                    selected: {if (_goal != null) _goal!},
+                    selected: {?_goal},
                     onToggle: (v) =>
                         setState(() => _goal = _goal == v ? null : v),
                   ),

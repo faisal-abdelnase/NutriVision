@@ -15,20 +15,47 @@ import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
 import 'features/authentication/presentation/cubit/auth_cubit.dart';
 import 'features/meal_tracking/presentation/cubit/meal_cubit.dart';
+import 'features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'features/nutrition_profile/presentation/cubit/nutrition_profile_cubit.dart';
 import 'features/profile/presentation/cubit/profile_cubit.dart';
 
-class NutriVision extends StatelessWidget {
+class NutriVision extends StatefulWidget {
   const NutriVision({super.key, required this.preferences});
 
   final SharedPreferences preferences;
 
   @override
+  State<NutriVision> createState() => _NutriVisionState();
+}
+
+class _NutriVisionState extends State<NutriVision>  with WidgetsBindingObserver {
+
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      sl<NotificationsCubit>().syncDue();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => ThemeCubit(preferences)),
-        BlocProvider(create: (_) => LocaleCubit(preferences)),
+        BlocProvider(create: (_) => ThemeCubit(widget.preferences)),
+        BlocProvider(create: (_) => LocaleCubit(widget.preferences)),
         BlocProvider(
           create: (_) {
             final authDependencies = AuthDependencies();
@@ -42,6 +69,13 @@ class NutriVision extends StatelessWidget {
             );
           },
         ),
+
+        // BlocProvider.value(
+        //   value: sl<NotificationsCubit>()
+        //     ..start(FirebaseAuth.instance.currentUser!.uid),
+        // ),
+
+        
 
         BlocProvider<OnboardingCubit>(
           lazy: false,
