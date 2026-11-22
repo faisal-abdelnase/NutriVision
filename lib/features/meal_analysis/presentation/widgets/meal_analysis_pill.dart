@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:nutri_vision/core/extensions/context_extensions.dart';
 import 'package:nutri_vision/core/theme/theme_text_styles.dart';
 
-/// Small rounded label used for badges, tags and status chips.
+
 class MealAnalysisPill extends StatelessWidget {
   const MealAnalysisPill({
     super.key,

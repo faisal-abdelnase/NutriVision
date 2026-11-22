@@ -339,8 +339,7 @@ class _MealChronology extends StatelessWidget {
   }
 }
 
-/// Highlights the calories still available today. Derived from the real
-/// daily target and consumed calories.
+
 class _NextMealCard extends StatelessWidget {
   const _NextMealCard({required this.remaining});
 

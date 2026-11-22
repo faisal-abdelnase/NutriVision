@@ -1,12 +1,4 @@
-/// Screen-size classes used by the responsive and adaptive systems.
-///
-/// ```text
-/// xs  < 360
-/// sm  360 - 599   (phone)
-/// md  600 - 839   (large phone / small tablet)
-/// lg  840 - 1199  (tablet)
-/// xl  >= 1200     (desktop)
-/// ```
+
 enum AppBreakpoint { xs, sm, md, lg, xl }
 
 class Breakpoints {

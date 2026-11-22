@@ -4,14 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Loads and exposes the translated strings for the current [Locale].
-///
-/// Usage in widgets:
-/// ```dart
-/// Text(AppLocalizations.of(context).translate('save'))
-/// // or, via the ContextExtensions helper:
-/// Text(context.tr('save'))
-/// ```
+
 class AppLocalizations {
   AppLocalizations(this.locale);
 
@@ -40,10 +33,7 @@ class AppLocalizations {
     _strings = decoded.map((key, value) => MapEntry(key, value.toString()));
   }
 
-  /// Returns the translated string for [key], substituting any `{param}`
-  /// placeholders found in [params]. Falls back to [key] itself when no
-  /// translation is found, so missing keys are still visible instead of
-  /// crashing the UI.
+
   String translate(String key, {Map<String, String>? params}) {
     var value = _strings[key] ?? key;
     if (params != null) {

@@ -36,55 +36,69 @@ class CoachHeader extends StatelessWidget {
       lg: text.headlineLarge!,
     );
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (canPop) ...[
-          IconButton(
-            tooltip: context.tr('back'),
-            icon: const BackButtonIcon(),
-            onPressed: () => Navigator.of(context).maybePop(),
-          ),
-          const SizedBox(width: ThemeDimensions.spaceXs),
-        ],
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Wrap(
-                spacing: ThemeDimensions.space12,
-                runSpacing: ThemeDimensions.spaceXs,
-                crossAxisAlignment: WrapCrossAlignment.center,
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (canPop) ...[
+              IconButton(
+                tooltip: context.tr('back'),
+                icon: const BackButtonIcon(),
+                onPressed: () => Navigator.of(context).maybePop(),
+              ),
+              const SizedBox(width: ThemeDimensions.spaceXs),
+            ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(context.tr('coachTitle'), style: titleStyle),
-                  CoachPill(
-                    compact: true,
-                    label: context.tr('coachBadge'),
-                    background: ai.soft,
-                    foreground: ai.onSoft,
-                    borderColor: ai.border,
+                  Wrap(
+                    spacing: ThemeDimensions.space12,
+                    runSpacing: ThemeDimensions.spaceXs,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(context.tr('coachTitle'), style: titleStyle),
+                      CoachPill(
+                        compact: true,
+                        label: context.tr('coachBadge'),
+                        background: ai.soft,
+                        foreground: ai.onSoft,
+                        borderColor: ai.border,
+                      ),
+                    ],
                   ),
+                  
+                  
                 ],
               ),
-              const SizedBox(height: ThemeDimensions.spaceXs),
-              Text(
-                context.tr('coachSubtitle'),
-                style: text.bodyMedium?.copyWith(color: surfaces.textSecondary),
+            ),
+            const SizedBox(width: ThemeDimensions.spaceSm),
+            if (onInsights != null)
+              IconButton(
+                tooltip: context.tr('coachInsights'),
+                icon: const Icon(Icons.insights_outlined),
+                onPressed: onInsights,
               ),
-            ],
-          ),
+            TextButton.icon(
+              onPressed: isBusy ? null : onNewSession,
+              icon: const Icon(Icons.history, size: 18),
+              label: Text(context.tr('coachNewSession')),
+            ),
+          ],
         ),
-        const SizedBox(width: ThemeDimensions.spaceSm),
-        if (onInsights != null)
-          IconButton(
-            tooltip: context.tr('coachInsights'),
-            icon: const Icon(Icons.insights_outlined),
-            onPressed: onInsights,
+
+        const SizedBox(height: ThemeDimensions.spaceXs),
+
+        SizedBox(
+          width: double.infinity,
+          child: Text(
+            context.tr('coachSubtitle'),
+            style: text.bodyMedium?.copyWith(color: surfaces.textSecondary),
+            softWrap: true,
+            textAlign: TextAlign.start,
           ),
-        TextButton.icon(
-          onPressed: isBusy ? null : onNewSession,
-          icon: const Icon(Icons.history, size: 18),
-          label: Text(context.tr('coachNewSession')),
         ),
       ],
     );

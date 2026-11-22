@@ -24,9 +24,7 @@ final sl = GetIt.instance;
 const aiCoachModelName = 'gemini-3.5-flash-lite';
 
 Future<void> registerAiCoachDependencies() async {
-  // --------------------------------------------------
-  // Firestore
-  // --------------------------------------------------
+  
 
   if (!sl.isRegistered<FirebaseFirestore>()) {
     sl.registerLazySingleton<FirebaseFirestore>(
@@ -34,9 +32,6 @@ Future<void> registerAiCoachDependencies() async {
     );
   }
 
-  // --------------------------------------------------
-  // Firebase AI Logic
-  // --------------------------------------------------
 
   if (!sl.isRegistered<FirebaseAI>()) {
     AiCoachDiagnostics.info(
@@ -54,9 +49,7 @@ Future<void> registerAiCoachDependencies() async {
     );
   }
 
-  // --------------------------------------------------
-  // Generative Model
-  // --------------------------------------------------
+  
 
   if (!sl.isRegistered<GenerativeModel>()) {
     sl.registerLazySingleton<GenerativeModel>(() {
@@ -66,10 +59,7 @@ Future<void> registerAiCoachDependencies() async {
     });
   }
 
-  // --------------------------------------------------
-  // Remote Data Source
-  // --------------------------------------------------
-
+  
   if (!sl.isRegistered<AiCoachRemoteDataSource>()) {
     sl.registerLazySingleton<AiCoachRemoteDataSource>(
       () => AiCoachRemoteDataSourceImpl(
@@ -80,11 +70,7 @@ Future<void> registerAiCoachDependencies() async {
     );
   }
 
-  // --------------------------------------------------
-  // Local Data Source
-  // Hive boxes must be opened in main() before this
-  // dependency is requested.
-  // --------------------------------------------------
+  
 
   if (!sl.isRegistered<AiCoachLocalDataSource>()) {
     sl.registerLazySingleton<AiCoachLocalDataSource>(
@@ -96,9 +82,7 @@ Future<void> registerAiCoachDependencies() async {
     );
   }
 
-  // --------------------------------------------------
-  // Repository
-  // --------------------------------------------------
+  
 
   if (!sl.isRegistered<AiCoachRepository>()) {
     sl.registerLazySingleton<AiCoachRepository>(
@@ -109,9 +93,7 @@ Future<void> registerAiCoachDependencies() async {
     );
   }
 
-  // --------------------------------------------------
-  // Use Cases
-  // --------------------------------------------------
+  
 
   if (!sl.isRegistered<SendCoachMessage>()) {
     sl.registerLazySingleton(() => SendCoachMessage(sl<AiCoachRepository>()));
@@ -147,9 +129,7 @@ Future<void> registerAiCoachDependencies() async {
     );
   }
 
-  // --------------------------------------------------
-  // Cubit
-  // --------------------------------------------------
+  
 
   if (!sl.isRegistered<AiCoachCubit>()) {
     sl.registerFactory(

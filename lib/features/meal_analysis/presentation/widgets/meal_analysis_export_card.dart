@@ -4,7 +4,7 @@ import 'package:nutri_vision/core/theme/theme_dimensions.dart';
 import 'package:nutri_vision/core/theme/theme_extensions.dart';
 import 'package:nutri_vision/features/meal_analysis/presentation/widgets/meal_analysis_card.dart';
 
-/// Export / share actions supplied by the owning features.
+
 class MealAnalysisExportCard extends StatelessWidget {
   const MealAnalysisExportCard({
     super.key,

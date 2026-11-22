@@ -18,11 +18,9 @@ class DashboardRemoteDataSourceImpl implements DashboardRemoteDataSource {
     required String userId,
     required DateTime date,
   }) async {
-    // بداية اليوم ونهاية اليوم حسب توقيت الجهاز.
     final startOfDay = DateTime(date.year, date.month, date.day);
     final startOfNextDay = DateTime(date.year, date.month, date.day + 1);
 
-    // جلب جميع وجبات اليوم فقط.
     final mealsSnapshot = await _mealsCollection(userId)
         .where(
           'eatenAt',
@@ -45,7 +43,6 @@ class DashboardRemoteDataSourceImpl implements DashboardRemoteDataSource {
       consumedFat += _toDouble(meal['fatGrams']);
     }
 
-    // قراءة هدف السعرات من مستند المستخدم.
     final profileSnapshot = await firestore
         .collection('nutrition_profiles')
         .doc(userId)

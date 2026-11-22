@@ -24,23 +24,8 @@ class TopHeaderBar extends StatelessWidget {
                     'Wednesday, Oct 24 • Clinical Cycle Week 4',
                     style: TextStyle(color: AppColors.mutedText, fontSize: 11),
                   ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      // _buildSyncBadge(),
-                      _buildLanguageToggle(),
-                      IconButton(
-                        icon: const Icon(Icons.wb_sunny_outlined, size: 18),
-                        onPressed: () {},
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.notifications_none, size: 18),
-                        onPressed: () {},
-                      ),
-                    ],
-                  ),
+
+                
                 ],
               );
             }
@@ -97,26 +82,6 @@ class TopHeaderBar extends StatelessWidget {
     );
   }
 
-  // Widget _buildSyncBadge() {
-  //   return Container(
-  //     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-  //     decoration: BoxDecoration(
-  //       color: const Color(0xFFF1F5F9),
-  //       borderRadius: BorderRadius.circular(16),
-  //     ),
-  //     child: Row(
-  //       mainAxisSize: MainAxisSize.min,
-  //       children: const [
-  //         Icon(Icons.sync, size: 12, color: AppColors.primaryTeal),
-  //         SizedBox(width: 4),
-  //         Text(
-  //           'Sync 99.8% • EHR Node 04',
-  //           style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
 
   Widget _buildLanguageToggle() {
     return Container(

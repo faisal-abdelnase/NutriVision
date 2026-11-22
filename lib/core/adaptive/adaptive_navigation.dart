@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 
 import 'adaptive_layout.dart';
 
-/// Which navigation *shell* to render for the current layout class.
 enum AdaptiveNavType { bottomBar, rail, drawer }
 
 class AdaptiveNavigation {
@@ -20,8 +19,7 @@ class AdaptiveNavigation {
   }
 }
 
-/// A single destination shared across bottom bar / rail / drawer.
-/// Feature modules supply the actual list later — this is just the shape.
+
 @immutable
 class AdaptiveNavItem {
   const AdaptiveNavItem({

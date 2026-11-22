@@ -5,17 +5,7 @@ import 'theme_dimensions.dart';
 import 'theme_extensions.dart';
 import 'theme_text_styles.dart';
 
-/// NutriVision button variants. Primary / tonal / outline / text are wired
-/// into `ElevatedButton` / `FilledButton` / `OutlinedButton` / `TextButton`
-/// by the theme; [danger] and [dangerFilled] are opt-in:
-///
-/// ```dart
-/// OutlinedButton(
-///   style: context.dangerButtonStyle,   // soft rose
-///   onPressed: ...,
-///   child: Text('Delete'),
-/// )
-/// ```
+
 class AppButtonStyles {
   AppButtonStyles._();
 
@@ -72,7 +62,7 @@ class AppButtonStyles {
     );
   }
 
-  /// Emerald fill, white text (dark text on dark mode for contrast).
+  
   static ButtonStyle primary(ColorScheme cs) {
     final isLight = cs.brightness == Brightness.light;
     return _base(
@@ -87,7 +77,6 @@ class AppButtonStyles {
     );
   }
 
-  /// Soft emerald surface, emerald text.
   static ButtonStyle tonal(ColorScheme cs) {
     final isLight = cs.brightness == Brightness.light;
     return _base(
@@ -100,7 +89,7 @@ class AppButtonStyles {
     );
   }
 
-  /// Transparent, slate border and text.
+
   static ButtonStyle outline(ColorScheme cs) {
     return _base(
       cs: cs,
@@ -111,7 +100,7 @@ class AppButtonStyles {
     );
   }
 
-  /// Text-only emerald action (text-safe emerald shade for contrast).
+
   static ButtonStyle text(ColorScheme cs) {
     return _base(
       cs: cs,
@@ -125,7 +114,7 @@ class AppButtonStyles {
     );
   }
 
-  /// Soft rose background, rose text and border.
+
   static ButtonStyle danger(ColorScheme cs, AppStatusColors st) {
     return _base(
       cs: cs,
@@ -136,7 +125,7 @@ class AppButtonStyles {
     );
   }
 
-  /// Strong filled destructive action (confirmation step).
+
   static ButtonStyle dangerFilled(ColorScheme cs, AppStatusColors st) {
     final isLight = cs.brightness == Brightness.light;
     return _base(

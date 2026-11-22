@@ -8,11 +8,7 @@ import 'package:nutri_vision/features/meal_analysis/presentation/utils/meal_anal
 import 'package:nutri_vision/features/meal_analysis/presentation/widgets/meal_analysis_card.dart';
 import 'package:nutri_vision/features/meal_analysis/presentation/widgets/meal_analysis_grid.dart';
 
-/// AI insights. REAL data: backend insights/warnings/summary when present,
-/// otherwise simple insights derived from the real macro totals.
-///
-/// [onApplyRecommendation] belongs to the diet-plan feature and is only shown
-/// when that feature supplies a callback.
+
 class MealAnalysisInsightsSection extends StatelessWidget {
   const MealAnalysisInsightsSection({
     super.key,

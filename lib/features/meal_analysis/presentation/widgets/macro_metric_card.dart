@@ -5,7 +5,6 @@ import 'package:nutri_vision/core/theme/theme_extensions.dart';
 import 'package:nutri_vision/core/theme/theme_text_styles.dart';
 import 'package:nutri_vision/features/meal_analysis/presentation/widgets/meal_analysis_card.dart';
 
-/// One macro tile: icon, label, big value + unit, caption and progress bar.
 class MacroMetricCard extends StatelessWidget {
   const MacroMetricCard({
     super.key,
@@ -25,7 +24,7 @@ class MacroMetricCard extends StatelessWidget {
   final String unit;
   final String caption;
 
-  /// Optional 0..1 proportion derived from the analysis.
+
   final double? progress;
   final Color color;
   final Color softColor;

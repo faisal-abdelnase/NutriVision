@@ -4,10 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:nutri_vision/core/responsive/breakpoints.dart';
 import 'package:nutri_vision/core/theme/theme_dimensions.dart';
 
-/// Equal-height grid whose column count follows the *available* width
-/// (via [Breakpoints]) rather than the screen width, so it stays correct
-/// inside navigation rails/drawers. Unspecified breakpoints fall back to the
-/// next smaller one, like `responsiveValue`.
+
 class MealAnalysisGrid extends StatelessWidget {
   const MealAnalysisGrid({
     super.key,

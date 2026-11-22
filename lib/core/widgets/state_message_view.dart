@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nutri_vision/core/theme/theme_extensions.dart';
 
-/// Reusable empty / error / info state.
+
 class StateMessageView extends StatelessWidget {
   const StateMessageView({
     super.key,

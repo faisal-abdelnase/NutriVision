@@ -83,24 +83,7 @@ class _AddMealFormState extends State<_AddMealForm> {
       },
       child: Scaffold(
         backgroundColor: AppColors.background,
-        appBar: !desktop
-            ? AppBar(
-                backgroundColor: Theme.of(context).colorScheme.surface,
-                elevation: 0,
-                automaticallyImplyLeading: widget.onBack == null,
-                leading: widget.onBack == null
-                    ? null
-                    : IconButton(
-                        onPressed: widget.onBack,
-                        icon: const Icon(Icons.arrow_back, color: AppColors.darkText),
-                      ),
-                iconTheme: const IconThemeData(color: AppColors.darkText),
-                title: const Text(
-                  'NutriVision Clinical',
-                  style: TextStyle(color: AppColors.darkText, fontSize: 16),
-                ),
-              )
-            : null,
+        
         body: BlocBuilder<MealAnalysisCubit, MealAnalysisState>(
           builder: (context, state) {
             final isLoading = state is MealAnalysisLoading;

@@ -5,12 +5,6 @@ import 'breakpoints.dart';
 typedef ResponsiveWidgetBuilder =
     Widget Function(BuildContext context, AppBreakpoint breakpoint);
 
-/// Picks between [mobile], [tablet] and [desktop] builders based on the
-/// available width (via [LayoutBuilder], so it reacts to nested
-/// constraints too, not just the full screen size).
-///
-/// Only [mobile] is required — [tablet] and [desktop] fall back to it
-/// when omitted.
 class AppResponsiveBuilder extends StatelessWidget {
   const AppResponsiveBuilder({
     super.key,

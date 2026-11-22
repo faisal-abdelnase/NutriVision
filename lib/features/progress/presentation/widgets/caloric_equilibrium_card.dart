@@ -41,7 +41,7 @@ class CaloricEquilibriumCard extends StatelessWidget {
           Widget chartWidget = Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Header Row / Legend wrapped to prevent header overflow
+              
               Wrap(
                 alignment: WrapAlignment.spaceBetween,
                 crossAxisAlignment: WrapCrossAlignment.center,
@@ -86,7 +86,7 @@ class CaloricEquilibriumCard extends StatelessWidget {
               ),
               const SizedBox(height: 16),
 
-              // Simulated Bar Chart
+              
               SizedBox(
                 height: 120,
                 child: Row(

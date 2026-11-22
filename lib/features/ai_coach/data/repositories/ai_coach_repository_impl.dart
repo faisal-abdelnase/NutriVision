@@ -92,8 +92,7 @@ class AiCoachRepositoryImpl implements AiCoachRepository {
       );
     }
 
-    // The remote source already persists both messages in Firestore.
-    // Refresh the local page so that Firestore-generated IDs are retained.
+
     try {
       final latest = await remoteDataSource.fetchConversationHistory(
         userId: userId,

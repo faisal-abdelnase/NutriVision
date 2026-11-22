@@ -19,14 +19,14 @@ import '../../features/nutrition_profile/presentation/cubit/nutrition_profile_cu
 final sl = GetIt.instance;
 
 Future<void> setupServiceLocator() async {
-  // Firebase
+
   if (!sl.isRegistered<FirebaseFirestore>()) {
     sl.registerLazySingleton<FirebaseFirestore>(
       () => FirebaseFirestore.instance,
     );
   }
 
-  // Data Sources
+
   if (sl.isRegistered<SharedPreferences>()) {
     sl.registerLazySingleton<NutritionProfileLocalDataSource>(
       () => NutritionProfileLocalDataSourceImpl(
@@ -41,7 +41,7 @@ Future<void> setupServiceLocator() async {
     ),
   );
 
-  // Repository
+
   sl.registerLazySingleton<NutritionProfileRepository>(
     () => NutritionProfileRepositoryImpl(
       remoteDataSource: sl<NutritionProfileRemoteDataSource>(),
@@ -51,7 +51,7 @@ Future<void> setupServiceLocator() async {
     ),
   );
 
-  // Use Cases
+
   sl.registerLazySingleton(
     () => GetNutritionProfile(sl<NutritionProfileRepository>()),
   );
@@ -72,7 +72,7 @@ Future<void> setupServiceLocator() async {
     () => UpdateDietaryPreferences(sl<NutritionProfileRepository>()),
   );
 
-  // Cubit
+
   sl.registerFactory(
     () => NutritionProfileCubit(
       getNutritionProfile: sl<GetNutritionProfile>(),

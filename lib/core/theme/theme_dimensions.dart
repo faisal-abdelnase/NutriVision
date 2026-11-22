@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// NutriVision Clinical Design System — spacing, radius, sizing,
-/// breakpoints and elevation tokens.
-///
-/// Spacing follows an 8-point grid (with a 4px sub-grid):
-/// 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 64.
+
 class ThemeDimensions {
   ThemeDimensions._();
 
@@ -20,34 +16,32 @@ class ThemeDimensions {
   static const double space48 = 48;
   static const double space64 = 64;
 
-  // ── Grid gutters, per breakpoint tier ─────────────────
-  static const double gutterMobile = 12; // compact (320–360)
-  static const double gutter = 16; // mobile
+  
+  static const double gutterMobile = 12; 
+  static const double gutter = 16; 
   static const double gutterTablet = 24;
   static const double gutterDesktop = 32;
 
-  // ── Screen margins, per breakpoint tier ───────────────
   static const double marginMobile = 16;
   static const double margin = 16;
   static const double marginTablet = 32;
   static const double marginDesktop = 48;
 
-  /// Desktop content canvas cap (max-w-7xl).
   static const double contentMaxWidth = 1280;
 
-  // ── Radius tokens ─────────────────────────────────────
-  static const double radiusCard = 16; // main cards, dialogs, sheets
-  static const double radiusMedium = 12; // nested cards / stat tiles
+
+  static const double radiusCard = 16; 
+  static const double radiusMedium = 12; 
   static const double radiusButton = 12;
   static const double radiusInput = 12;
-  static const double radiusPill = 999; // chips, tags, avatars
+  static const double radiusPill = 999; 
 
-  // Legacy names kept so existing code keeps compiling.
-  static const double radiusSm = 6; // checkbox accents
-  static const double radiusBase = radiusMedium; // was 8
+
+  static const double radiusSm = 6; 
+  static const double radiusBase = radiusMedium; 
   static const double radiusMd = radiusMedium;
   static const double radiusLg = radiusCard;
-  static const double radiusXl = radiusCard; // was 24
+  static const double radiusXl = radiusCard; 
   static const double radiusFull = radiusPill;
 
   static const BorderRadius borderRadiusCard = BorderRadius.all(
@@ -66,7 +60,7 @@ class ThemeDimensions {
     Radius.circular(radiusPill),
   );
 
-  // Legacy aliases.
+  
   static const BorderRadius borderRadiusSm = BorderRadius.all(
     Radius.circular(radiusSm),
   );
@@ -76,16 +70,16 @@ class ThemeDimensions {
   static const BorderRadius borderRadiusXl = borderRadiusCard;
   static const BorderRadius borderRadiusFull = borderRadiusPill;
 
-  // ── Component sizing ──────────────────────────────────
+
   static const double buttonHeight = 44;
   static const double inputHeight = 44;
   static const double inputHorizontalPadding = 14;
   static const double chipHeight = 32;
   static const double checkboxFrame = 20;
-  static const double touchTarget = 44; // minimum interactive size
+  static const double touchTarget = 44; 
   static const double navBarHeight = 64;
 
-  // ── Elevation (soft slate-tinted shadows, never pure black) ──
+
   static const List<BoxShadow> shadowTier1 = [
     BoxShadow(color: Color(0x0A0F172A), offset: Offset(0, 1), blurRadius: 3),
     BoxShadow(
@@ -125,19 +119,19 @@ class ThemeDimensions {
     ),
   ];
 
-  /// Modal/drawer/alert overlay scrim: rgba(15,23,42,0.6).
+
   static const Color overlayScrim = Color(0x990F172A);
 }
 
-/// Width tiers. Pure constants — the theme never lays screens out itself.
+
 class ThemeBreakpoints {
   ThemeBreakpoints._();
 
-  static const double compact = 320; // 320–359
-  static const double mobile = 360; // 360–599
-  static const double tablet = 600; // 600–839
-  static const double desktop = 840; // 840–1199
-  static const double largeDesktop = 1200; // 1200+
+  static const double compact = 320; 
+  static const double mobile = 360; 
+  static const double tablet = 600; 
+  static const double desktop = 840; 
+  static const double largeDesktop = 1200; 
 
   static double gutterFor(double width) {
     if (width >= desktop) return ThemeDimensions.gutterDesktop;

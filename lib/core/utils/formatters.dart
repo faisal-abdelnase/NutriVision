@@ -1,5 +1,3 @@
-/// Generic, feature-agnostic formatting helpers. No `intl` (or other)
-/// package dependency — plain Dart is enough for these.
 class Formatters {
   Formatters._();
 

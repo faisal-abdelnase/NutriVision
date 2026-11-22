@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nutri_vision/core/theme/theme_dimensions.dart';
 import 'package:nutri_vision/core/theme/theme_extensions.dart';
-
-/// Level-1 surface used by every section of the meal analysis screen.
 class MealAnalysisCard extends StatelessWidget {
   const MealAnalysisCard({
     super.key,

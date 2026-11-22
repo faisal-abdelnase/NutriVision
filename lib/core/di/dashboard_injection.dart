@@ -14,19 +14,19 @@ final GetIt sl = GetIt.instance;
 void registerDashboardDependencies() {
   sl.registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance);
 
-  // Data Source
+
   sl.registerLazySingleton<DashboardRemoteDataSource>(
     () => DashboardRemoteDataSourceImpl(firestore: sl<FirebaseFirestore>()),
   );
 
-  // Repository
+
   sl.registerLazySingleton<DashboardRepository>(
     () => DashboardRepositoryImpl(
       remoteDataSource: sl<DashboardRemoteDataSource>(),
     ),
   );
 
-  // Use Cases
+
   sl.registerLazySingleton<GetDailyNutritionSummary>(
     () => GetDailyNutritionSummary(sl<DashboardRepository>()),
   );
@@ -35,7 +35,7 @@ void registerDashboardDependencies() {
     () => GetRecentMealsSummary(sl<DashboardRepository>()),
   );
 
-  // Cubit
+  
   sl.registerFactory<DashboardCubit>(
     () => DashboardCubit(
       getDailyNutritionSummary: sl<GetDailyNutritionSummary>(),

@@ -16,8 +16,8 @@ class DashboardCubit extends Cubit<DashboardState> {
     required GetDailyNutritionSummary getDailyNutritionSummary,
     required GetRecentMealsSummary getRecentMealsSummary,
   }) : _getDailyNutritionSummary = getDailyNutritionSummary,
-       _getRecentMealsSummary = getRecentMealsSummary,
-       super(const DashboardInitial());
+        _getRecentMealsSummary = getRecentMealsSummary,
+        super(const DashboardInitial());
 
   Future<void> loadDashboard({
     required String userId,
@@ -46,7 +46,6 @@ class DashboardCubit extends Cubit<DashboardState> {
         requestedDate.day,
       );
 
-      // ✅ Cast للنوع الصح بدل dynamic
       final results = await Future.wait<Object>([
         _getDailyNutritionSummary(userId: userId, date: selectedDate),
         _getRecentMealsSummary(

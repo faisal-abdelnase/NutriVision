@@ -86,17 +86,7 @@ class _CreateRecipeViewState extends State<_CreateRecipeView> {
     );
   }
 
-  // void _scrollToResult() {
-  //   WidgetsBinding.instance.addPostFrameCallback((_) {
-  //     final ctx = _resultKey.currentContext;
-  //     if (ctx != null) {
-  //       Scrollable.ensureVisible(
-  //         ctx,
-  //         duration: const Duration(milliseconds: 300),
-  //       );
-  //     }
-  //   });
-  // }
+
 
   @override
   Widget build(BuildContext context) {

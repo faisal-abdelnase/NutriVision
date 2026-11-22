@@ -7,7 +7,7 @@ import 'package:nutri_vision/features/meal_analysis/presentation/utils/meal_anal
 import 'package:nutri_vision/features/meal_analysis/presentation/widgets/macro_metric_card.dart';
 import 'package:nutri_vision/features/meal_analysis/presentation/widgets/meal_analysis_grid.dart';
 
-/// Macro totals and their energy contributions from the analysis result.
+
 class MealAnalysisMacrosSection extends StatelessWidget {
   const MealAnalysisMacrosSection({
     super.key,

@@ -1,12 +1,9 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../core/theme/app_colors.dart';
 import '../cubit/dashboard_cubit.dart';
 import '../cubit/dashboard_state.dart';
-import 'dashboard_app_bar.dart';
 import 'dashboard_body.dart';
 import 'dashboard_error_view.dart';
 import 'dashboard_loading_view.dart';
@@ -70,7 +67,6 @@ class _DashboardViewState extends State<DashboardView>
     final desktop = _isDesktop(context);
 
     return Scaffold(
-      appBar: desktop ? null : const DashboardAppBar(),
       floatingActionButton: FloatingActionButton(
         heroTag: "DashboardRefreshButton",
         onPressed: () {

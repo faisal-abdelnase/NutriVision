@@ -12,7 +12,7 @@ import '../widgets/auth_widgets.dart';
 import '../cubit/auth_cubit.dart';
 import '../cubit/auth_state.dart';
 
-/// Password reset screen connected to the application's auth cubit.
+
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({
     super.key,
@@ -23,13 +23,13 @@ class ForgotPasswordScreen extends StatefulWidget {
     this.emailSent = false,
   });
 
-  /// Called with the entered email.
+
   final void Function(String email)? onSendPressed;
   final VoidCallback? onBackToLoginPressed;
   final VoidCallback? onBackPressed;
   final bool isLoading;
 
-  /// When true, shows the "check your email" confirmation instead of the form.
+
   final bool emailSent;
 
   @override

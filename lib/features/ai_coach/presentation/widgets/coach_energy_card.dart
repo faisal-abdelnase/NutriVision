@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nutri_vision/core/responsive/responsive_text.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/responsive/responsive_value.dart';
@@ -21,6 +22,7 @@ class CoachEnergyCard extends StatelessWidget {
     final text = context.textTheme;
     final ai = context.aiColors;
     final percent = coachContext.caloriePercent;
+    final bp = context.breakpoint;
 
     final padding = responsiveValue<double>(
       context,
@@ -59,10 +61,16 @@ class CoachEnergyCard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            context.tr('coachEnergyTitle'),
+                          // Text(
+                          //   context.tr('coachEnergyTitle'),
+                          //   style: text.titleMedium,
+                          // ),
+                          AppText(
+                            context.tr('coachEnergyTitle'), 
                             style: text.titleMedium,
-                          ),
+                            baseFontSize: 14, 
+                            breakpoint: bp,
+                            ),
                           Text(
                             context.tr('coachEnergySubtitle'),
                             style: text.bodySmall,

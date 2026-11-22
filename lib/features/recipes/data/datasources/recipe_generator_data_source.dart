@@ -53,8 +53,7 @@ class RecipeGeneratorDataSourceImpl implements RecipeGeneratorDataSource {
       throw StateError('The authenticated user could not be verified.');
     }
 
-    // Profile document is the existing source of nutrition targets and
-    // dietary safeguards: nutrition_profiles/{uid}.
+
     final profileSnapshot = await _firestore
         .collection('nutrition_profiles')
         .doc(userId)

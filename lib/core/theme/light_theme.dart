@@ -4,12 +4,6 @@ import 'theme_builder.dart';
 import 'theme_colors.dart';
 import 'theme_extensions.dart';
 
-/// Builds the light-mode [ThemeData] for NutriVision.
-///
-/// Note: `colorScheme.primary` is Emerald 600 (`#059669`) rather than the
-/// brand base `#10B981`, because white text on `#10B981` is only ~2.5:1.
-/// The brand base stays available as [ThemeColors.primary] for gauges,
-/// focus accents and decorative use.
 class LightTheme {
   LightTheme._();
 
@@ -51,7 +45,7 @@ class LightTheme {
     scrim: Colors.black,
   );
 
-  /// [locale] selects the English vs Arabic font families app-wide.
+
   static ThemeData build([Locale locale = const Locale('en')]) =>
       ThemeBuilder.build(
         colorScheme: colorScheme,

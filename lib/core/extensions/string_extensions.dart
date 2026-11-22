@@ -3,7 +3,6 @@ extension StringExtensions on String? {
 }
 
 extension NonNullStringExtensions on String {
-  /// Capitalizes just the first character, leaving the rest untouched.
   String capitalize() {
     if (isEmpty) return this;
     return this[0].toUpperCase() + substring(1);

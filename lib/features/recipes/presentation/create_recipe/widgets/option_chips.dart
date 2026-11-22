@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Wrap of selectable chips. Selection logic (single / multi) is decided
-/// by the caller through [onToggle].
+
 class OptionChips extends StatelessWidget {
   const OptionChips({
     super.key,

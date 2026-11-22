@@ -16,24 +16,24 @@ import '../../features/meal_tracking/presentation/cubit/meal_cubit.dart';
 final sl = GetIt.instance;
 
 Future<void> initMealTrackingDependencies() async {
-  // External dependency
+
   if (!sl.isRegistered<FirebaseFirestore>()) {
     sl.registerLazySingleton<FirebaseFirestore>(
       () => FirebaseFirestore.instance,
     );
   }
 
-  // Data source
+
   sl.registerLazySingleton<MealRemoteDataSource>(
     () => MealRemoteDataSourceImpl(firestore: sl<FirebaseFirestore>()),
   );
 
-  // Repository
+
   sl.registerLazySingleton<MealRepository>(
     () => MealRepositoryImpl(remoteDataSource: sl<MealRemoteDataSource>()),
   );
 
-  // Use cases
+
   sl.registerLazySingleton(() => AddMeal(sl<MealRepository>()));
 
   sl.registerLazySingleton(() => UpdateMeal(sl<MealRepository>()));
@@ -46,7 +46,7 @@ Future<void> initMealTrackingDependencies() async {
 
   sl.registerLazySingleton(() => GetMealsByDate(sl<MealRepository>()));
 
-  // Cubit
+
   sl.registerFactory(
     () => MealCubit(
       addMealUseCase: sl<AddMeal>(),

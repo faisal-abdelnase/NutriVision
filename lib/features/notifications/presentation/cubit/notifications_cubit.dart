@@ -59,8 +59,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     }
   }
 
-  /// Call this when the app comes to the foreground. Writes history entries
-  /// for reminders whose time has already passed today (idempotent).
+
   Future<void> syncDue() async {
     final uid = _userId;
     if (uid == null) return;
@@ -101,7 +100,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     }
   }
 
-  /// Call after a meal is added successfully.
+  
   Future<void> onMealLogged() async {
     final uid = _userId;
     if (uid == null || !state.settings.calorieGoalEnabled) return;
@@ -120,7 +119,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     }
   }
 
-  /// Use as `onForegroundMessage` of NotificationService.init.
+  
   Future<void> saveFcmMessage(RemoteMessage m) async {
     final uid = _userId;
     final n = m.notification;

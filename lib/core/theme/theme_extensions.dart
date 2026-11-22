@@ -5,17 +5,7 @@ import 'theme_dimensions.dart';
 
 Color _l(Color a, Color b, double t) => Color.lerp(a, b, t)!;
 
-// ─────────────────────────────────────────────────────────────
-// Surfaces & text hierarchy
-// ─────────────────────────────────────────────────────────────
 
-/// Canvas / card levels, borders and text tiers that ColorScheme has no
-/// dedicated roles for.
-///
-/// ```dart
-/// final s = Theme.of(context).extension<AppSurfaceColors>()!;
-/// Container(decoration: BoxDecoration(color: s.level2, borderRadius: ...));
-/// ```
 @immutable
 class AppSurfaceColors extends ThemeExtension<AppSurfaceColors> {
   const AppSurfaceColors({
@@ -31,9 +21,9 @@ class AppSurfaceColors extends ThemeExtension<AppSurfaceColors> {
     required this.cardShadow,
   });
 
-  final Color canvas; // app background
-  final Color level1; // main cards
-  final Color level2; // nested surfaces / wells
+  final Color canvas; 
+  final Color level1; 
+  final Color level2; 
   final Color border;
   final Color borderStrong;
   final Color textPrimary;
@@ -41,7 +31,7 @@ class AppSurfaceColors extends ThemeExtension<AppSurfaceColors> {
   final Color textMuted;
   final Color placeholder;
 
-  /// Level-1 card shadow (empty in dark mode — depth comes from tone).
+  
   final List<BoxShadow> cardShadow;
 
   static const light = AppSurfaceColors(
@@ -116,16 +106,7 @@ class AppSurfaceColors extends ThemeExtension<AppSurfaceColors> {
   }
 }
 
-// ─────────────────────────────────────────────────────────────
-// Clinical status
-// ─────────────────────────────────────────────────────────────
 
-/// Clinical status tokens. [critical] mirrors [ColorScheme.error]; keep
-/// using `colorScheme.error` for ordinary form validation and [critical]
-/// for emergency / contraindication states.
-///
-/// Remember: never communicate status by color alone — pair with an icon
-/// or label.
 @immutable
 class AppStatusColors extends ThemeExtension<AppStatusColors> {
   const AppStatusColors({
@@ -262,11 +243,7 @@ class AppStatusColors extends ThemeExtension<AppStatusColors> {
   }
 }
 
-// ─────────────────────────────────────────────────────────────
-// Nutrition semantic colors
-// ─────────────────────────────────────────────────────────────
 
-/// Macro / energy colors used by gauges, charts, legends and stat tiles.
 @immutable
 class NutritionColors extends ThemeExtension<NutritionColors> {
   const NutritionColors({
@@ -350,12 +327,7 @@ class NutritionColors extends ThemeExtension<NutritionColors> {
   }
 }
 
-// ─────────────────────────────────────────────────────────────
-// AI identity
-// ─────────────────────────────────────────────────────────────
 
-/// One visual identity for every AI surface (Coach, Recipe Generator,
-/// Progress Insights): **NutriVision Intelligence Engine**.
 @immutable
 class AIThemeColors extends ThemeExtension<AIThemeColors> {
   const AIThemeColors({
@@ -372,9 +344,7 @@ class AIThemeColors extends ThemeExtension<AIThemeColors> {
 
   static const String badgeLabel = 'NutriVision Intelligence Engine • v4.2';
 
-  /// Sparkle icon for AI surfaces. If the project already depends on
-  /// `lucide_icons`, swap for `LucideIcons.sparkles` — no new dependency
-  /// is added here.
+
   static const IconData icon = Icons.auto_awesome;
 
   static const light = AIThemeColors(
@@ -418,11 +388,7 @@ class AIThemeColors extends ThemeExtension<AIThemeColors> {
   }
 }
 
-// ─────────────────────────────────────────────────────────────
-// Convenience accessors
-// ─────────────────────────────────────────────────────────────
 
-/// `context.statusColors`, `context.nutritionColors`, ...
 extension AppThemeContext on BuildContext {
   AppSurfaceColors get surfaceColors =>
       Theme.of(this).extension<AppSurfaceColors>()!;

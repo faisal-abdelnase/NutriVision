@@ -3,8 +3,7 @@ import 'package:nutri_vision/features/meal_analysis/presentation/utils/meal_anal
 import 'package:nutri_vision/features/meal_tracking/domain/entities/meal.dart';
 import 'package:nutri_vision/features/meal_tracking/domain/entities/meal_ingredient.dart';
 
-/// Builds a meal_tracking [Meal] from an analysis so "Confirm & Log" can use
-/// the existing `MealCubit.addMeal`. Empty id => the data source generates it.
+
 class MealAnalysisMealMapper {
   MealAnalysisMealMapper._();
 

@@ -3,7 +3,7 @@ import 'dart:developer' as developer;
 import 'package:firebase_ai/firebase_ai.dart';
 import 'package:firebase_core/firebase_core.dart';
 
-/// Temporary diagnostics for tracing the AI Coach request across layers.
+
 class AiCoachDiagnostics {
   static const _loggerName = 'NutriVision.AICoach';
 

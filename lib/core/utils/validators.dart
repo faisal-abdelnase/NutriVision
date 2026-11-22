@@ -1,5 +1,4 @@
-/// Generic, feature-agnostic form validators returning a Flutter
-/// `FormField`-compatible `String?` (null = valid).
+
 class Validators {
   Validators._();
 

@@ -130,8 +130,7 @@ class MealCubit extends Cubit<MealState> {
   }
 
   String _errorMessage(Object error) {
-    // Replace this with your shared Firebase error mapper
-    // when its interface is available in core.
+    
     return error.toString();
   }
 }

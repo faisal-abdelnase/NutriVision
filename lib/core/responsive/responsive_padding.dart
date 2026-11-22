@@ -3,8 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../theme/theme_dimensions.dart';
 import 'responsive_value.dart';
 
-/// Horizontal screen padding that grows with the available width, so
-/// content doesn't hug the edges on tablets/desktop.
+
 class ResponsivePadding extends StatelessWidget {
   const ResponsivePadding({super.key, required this.child, this.vertical = 0});
 

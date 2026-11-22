@@ -12,7 +12,7 @@ import '../cubit/auth_cubit.dart';
 import '../cubit/auth_state.dart';
 import 'forgot_password_screen.dart';
 
-/// Login screen connected to the application's Firebase authentication cubit.
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({
     super.key,
@@ -23,7 +23,7 @@ class LoginScreen extends StatefulWidget {
     this.isLoading = false,
   });
 
-  /// Called with (email, password, rememberMe).
+
   final void Function(String email, String password, bool rememberMe)?
   onLoginPressed;
   final VoidCallback? onGooglePressed;
@@ -77,7 +77,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // ── Top bar ──
+                    
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -130,7 +130,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: ThemeDimensions.spaceLg),
 
-                    // ── Logo ──
+                  
                     Center(
                       child: Container(
                         width: 80,
@@ -150,7 +150,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: ThemeDimensions.spaceMd),
 
-                    // ── Title + subtitle ──
+                    
                     AuthHeading(
                       title: context.tr('authWelcomeBack'),
                       subtitle: context.tr('authLoginSubtitle'),
@@ -159,7 +159,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       AuthErrorMessage(message: authState.message),
                     const SizedBox(height: ThemeDimensions.spaceLg),
 
-                    // ── Email ──
+                    
                     TextFormField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
@@ -173,7 +173,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: ThemeDimensions.spaceMd),
 
-                    // ── Password ──
+                    
                     TextFormField(
                       controller: _passwordController,
                       obscureText: _obscure,
@@ -197,7 +197,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: ThemeDimensions.spaceSm),
 
-                    // ── Remember me + forgot ──
+                    
                     Row(
                       children: [
                         Expanded(
@@ -258,7 +258,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: ThemeDimensions.spaceMd),
 
-                    // ── Login button ──
+                    
                     AuthSubmitButton(
                       label: context.tr('authLogin'),
                       isLoading: isLoading,
@@ -287,18 +287,18 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: ThemeDimensions.spaceLg),
 
-                    // ── Divider ──
+                    
                     const AuthDivider(),
                     const SizedBox(height: ThemeDimensions.spaceMd),
 
-                    // ── Google ──
+                    
                     AuthGoogleButton(
                       onPressed: widget.onGooglePressed ??
                           () => context.read<AuthCubit>().signInWithGoogle(),
                     ),
                     const SizedBox(height: ThemeDimensions.spaceLg),
 
-                    // ── Sign up link ──
+                    
                     Wrap(
                       alignment: WrapAlignment.center,
                       crossAxisAlignment: WrapCrossAlignment.center,

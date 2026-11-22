@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../extensions/context_extensions.dart';
 import 'adaptive_navigation.dart';
 
-/// Wraps [body] in the navigation shell appropriate for the current
-/// screen size: bottom nav bar on phones, a rail on tablets, and a
-/// drawer on desktop. Feature modules pass in their own destinations —
-/// this file only knows about structure, not app content.
+
 class AdaptiveScaffold extends StatelessWidget {
   const AdaptiveScaffold({
     super.key,
@@ -41,22 +39,77 @@ class _BottomBarShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final destinations = scaffold.destinations;
+    const visibleDestinationCount = 4;
+    final hasOverflow = destinations.length > 5;
+    final visibleDestinations = hasOverflow
+        ? destinations.take(visibleDestinationCount).toList()
+        : destinations;
+    final overflowSelected =
+        hasOverflow && scaffold.selectedIndex >= visibleDestinationCount;
+
     return Scaffold(
       appBar: scaffold.appBar,
       floatingActionButton: scaffold.floatingActionButton,
       body: scaffold.body,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: scaffold.selectedIndex,
-        onDestinationSelected: scaffold.onDestinationSelected,
-        destinations: scaffold.destinations
-            .map(
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: NavigationBar(
+          selectedIndex: overflowSelected
+              ? visibleDestinationCount
+              : scaffold.selectedIndex,
+          onDestinationSelected: (index) {
+            if (hasOverflow && index == visibleDestinationCount) {
+              _showMoreDestinations(
+                context,
+                destinations.skip(visibleDestinationCount),
+              );
+              return;
+            }
+            scaffold.onDestinationSelected(index);
+          },
+          destinations: [
+            ...visibleDestinations.map(
               (d) => NavigationDestination(
                 icon: Icon(d.icon),
                 selectedIcon: Icon(d.selectedIcon),
                 label: d.label,
               ),
-            )
-            .toList(),
+            ),
+            if (hasOverflow)
+              NavigationDestination(
+                icon: const Icon(Icons.more_horiz),
+                selectedIcon: const Icon(Icons.more_horiz),
+                label: context.tr('navMore'),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showMoreDestinations(
+    BuildContext context,
+    Iterable<AdaptiveNavItem> destinations,
+  ) {
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            for (final (offset, destination) in destinations.toList().indexed)
+              ListTile(
+                leading: Icon(destination.icon),
+                title: Text(destination.label),
+                selected: scaffold.selectedIndex == 4 + offset,
+                onTap: () {
+                  Navigator.of(context).pop();
+                  scaffold.onDestinationSelected(4 + offset);
+                },
+              ),
+          ],
+        ),
       ),
     );
   }

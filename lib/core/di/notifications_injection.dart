@@ -12,7 +12,7 @@ import '../notifications/notification_service.dart';
 
 final sl = GetIt.instance;
 
-/// Call AFTER registerDashboardDependencies().
+
 void registerNotificationsDependencies() {
   sl.registerLazySingleton(() => NotificationService(
         FlutterLocalNotificationsPlugin(),
@@ -27,7 +27,6 @@ void registerNotificationsDependencies() {
     () => NotificationsRepositoryImpl(remote: sl<NotificationsRemoteDataSource>()),
   );
 
-  // Singleton: one shared instance for the app, the badge, and the screen.
   sl.registerLazySingleton(() => NotificationsCubit(
         repository: sl<NotificationsRepository>(),
         service: sl<NotificationService>(),

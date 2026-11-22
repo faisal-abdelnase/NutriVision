@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:nutri_vision/features/notifications/presentation/screens/notifications_screen.dart';
-import 'package:nutri_vision/features/recipes/presentation/grocery_list/screens/grocery_list_screen.dart';
 import '../../../../core/adaptive/adaptive_navigation.dart';
 import '../../../../core/adaptive/adaptive_scaffold.dart';
 import '../../../../core/extensions/context_extensions.dart';
@@ -86,11 +85,7 @@ class _AppShellState extends State<AppShell> {
         label: context.tr('Create Recipe'),
       ),
 
-      AdaptiveNavItem(
-        icon: Icons.list_alt,
-        selectedIcon: Icons.list_alt,
-        label: context.tr('grocery List'),
-      ),
+      
       AdaptiveNavItem(
         icon: Icons.notifications_outlined,
         selectedIcon: Icons.notifications,
@@ -161,7 +156,6 @@ class _AppShellState extends State<AppShell> {
             MealHistoryScreen(),
             AiCoachPage(userId: uid),
             CreateRecipeScreen(),
-            GroceryListScreen(),
             NotificationsScreen(),
             ProfileScreen(),
             SettingsScreen(),

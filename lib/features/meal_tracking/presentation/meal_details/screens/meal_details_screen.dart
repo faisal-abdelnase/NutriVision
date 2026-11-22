@@ -260,10 +260,10 @@ class _MealDetailsScreenState extends State<MealDetailsScreen> {
               ),
             )
           : null,
-      // drawer: !isDesktop ? const Drawer(child: SidebarWidget()) : null,
+      
       body: Row(
         children: [
-          // if (isDesktop) const SidebarWidget(),
+          
 
           Expanded(
             child: SingleChildScrollView(
@@ -391,7 +391,7 @@ class _MealDetailsScreenState extends State<MealDetailsScreen> {
                   ),
                   const SizedBox(height: 16),
 
-                  // Main 2-Column Responsive Matrix
+                  
                   isDesktop
                       ? Row(
                           crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,7 +1,7 @@
 import 'package:nutri_vision/core/utils/formatters.dart';
 import 'package:nutri_vision/features/meal_analysis/domain/entities/meal_analysis_result.dart';
 
-/// Converts a confidence that may be 0..1 or 0..100 to 0..100.
+
 double normalizePercent(double score) =>
     (score <= 1 ? score * 100 : score).clamp(0, 100);
 

@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'adaptive_layout.dart';
 
-/// Shows [child] as a modal bottom sheet on compact (mobile) layouts and
-/// as a centered dialog on medium/expanded layouts — the interaction
-/// pattern users expect on each form factor.
+
 Future<T?> showAdaptiveDialog<T>({
   required BuildContext context,
   required WidgetBuilder builder,

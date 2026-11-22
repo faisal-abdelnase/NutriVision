@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/theme_dimensions.dart';
 
-/// Themed surface card (uses CardTheme from ThemeBuilder).
+
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,

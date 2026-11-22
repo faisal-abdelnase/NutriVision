@@ -5,10 +5,7 @@ import 'package:nutri_vision/core/theme/theme_dimensions.dart';
 import 'package:nutri_vision/core/theme/theme_extensions.dart';
 import 'package:nutri_vision/features/meal_analysis/presentation/widgets/meal_analysis_pill.dart';
 
-/// Page heading with the main screen actions.
-///
-/// Optional actions are only rendered when their owning feature supplies a
-/// callback.
+
 class MealAnalysisHeader extends StatelessWidget {
   const MealAnalysisHeader({
     super.key,

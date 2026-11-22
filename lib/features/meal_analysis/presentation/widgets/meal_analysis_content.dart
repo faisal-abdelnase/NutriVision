@@ -21,11 +21,7 @@ import 'package:nutri_vision/features/meal_analysis/presentation/cubit/meal_anal
 import 'package:nutri_vision/features/meal_tracking/presentation/cubit/meal_cubit.dart';
 import 'package:nutri_vision/features/meal_tracking/presentation/cubit/meal_state.dart';
 
-/// Scrollable composition of the whole meal analysis screen.
-///
-/// Requires [MealCubit] for logging and [MealAnalysisCubit] for persisting the
-/// meal-to-analysis link after logging succeeds.
-/// Optional actions are only rendered when callbacks are supplied.
+
 class MealAnalysisContent extends StatelessWidget {
   const MealAnalysisContent({
     super.key,

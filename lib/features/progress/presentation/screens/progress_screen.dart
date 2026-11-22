@@ -14,7 +14,7 @@ class ProgressScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isDesktop = MediaQuery.of(context).size.width >= 900;
+    
 
     return BlocListener<ProgressCubit, ProgressState>(
       listenWhen: (_, state) => state is ProgressFailure,
@@ -27,21 +27,10 @@ class ProgressScreen extends StatelessWidget {
       },
       child: Scaffold(
         backgroundColor: AppColors.background,
-        appBar: !isDesktop
-            ? AppBar(
-                backgroundColor: Colors.white,
-                elevation: 0,
-                iconTheme: const IconThemeData(color: AppColors.darkText),
-                title: const Text(
-                  'Your Progress',
-                  style: TextStyle(color: AppColors.darkText, fontSize: 16),
-                ),
-              )
-            : null,
-        // drawer: !isDesktop ? const Drawer(child: SidebarWidget()) : null,
+        
         body: Row(
           children: [
-            // if (isDesktop) const SidebarWidget(),
+            
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(16.0),

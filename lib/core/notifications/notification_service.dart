@@ -9,8 +9,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../../features/notifications/domain/entities/notification_preferences.dart';
 import '../../firebase_options.dart';
 
-/// Must be top-level. FCM messages that carry a `notification` payload are
-/// displayed by the OS automatically while the app is in background/terminated.
+
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -86,7 +85,7 @@ class NotificationService {
     await _plugin.show(id: id,title: title, body: body, notificationDetails: _details);
   }
 
-  /// Re-schedules all daily local notifications from the user's settings.
+
   Future<void> scheduleAll(NotificationPreferences s) async {
     if (!_localSupported) return;
 
@@ -115,7 +114,6 @@ class NotificationService {
       body: body,
       scheduledDate: _nextInstance(minutes),
       notificationDetails: _details,
-      // Inexact: no SCHEDULE_EXACT_ALARM permission needed (can drift a few minutes).
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time, // repeat daily
     );

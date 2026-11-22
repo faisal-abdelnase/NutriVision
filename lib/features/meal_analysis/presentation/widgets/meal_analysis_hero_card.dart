@@ -11,7 +11,6 @@ import 'package:nutri_vision/features/meal_analysis/presentation/utils/meal_anal
 import 'package:nutri_vision/features/meal_analysis/presentation/widgets/meal_analysis_card.dart';
 import 'package:nutri_vision/features/meal_analysis/presentation/widgets/meal_analysis_pill.dart';
 
-/// Meal photo with detected items overlay. All values are real backend data.
 class MealAnalysisHeroCard extends StatelessWidget {
   const MealAnalysisHeroCard({
     super.key,

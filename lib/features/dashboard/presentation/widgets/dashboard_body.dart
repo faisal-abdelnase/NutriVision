@@ -35,17 +35,7 @@ class DashboardBody extends StatelessWidget {
                   ),
                 ),
               ),
-              // TextButton.icon(
-              //   onPressed: () {
-              //     Navigator.of(context).push(
-              //       MaterialPageRoute<void>(
-              //         builder: (_) => const ProgressScreen(),
-              //       ),
-              //     );
-              //   },
-              //   icon: const Icon(Icons.show_chart),
-              //   label: const Text('View Progress'),
-              // ),
+            
             ],
           ),
           const SizedBox(height: 16),

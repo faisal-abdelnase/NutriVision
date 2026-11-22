@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Text field that turns every submitted entry into a deletable chip.
+
 class ChipsInputField extends StatefulWidget {
   const ChipsInputField({
     super.key,

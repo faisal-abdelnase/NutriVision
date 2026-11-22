@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import '../responsive/breakpoints.dart';
 import '../responsive/responsive_text.dart';
 
-/// Thin wrapper around [AppText]: it supplies the breakpoint and takes the
-/// base font size from the given theme style, so call sites stay short.
+
 class ScaledText extends StatelessWidget {
   const ScaledText(
     this.text, {

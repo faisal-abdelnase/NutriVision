@@ -207,25 +207,3 @@ class OnboardingHeader extends StatelessWidget {
   }
 }
 
-// class _HeaderNavLink extends StatelessWidget {
-//   const _HeaderNavLink({required this.label, required this.isActive});
-//   final String label;
-//   final bool isActive;
-
-//   @override
-//   Widget build(BuildContext context) {
-//     final locale = Localizations.localeOf(context);
-
-//     return Text(
-//       label,
-//       style: TextStyle(
-//         fontFamily: ThemeTextStyles.fontFamilyFor(locale),
-//         color: isActive
-//             ? ThemeColors.stitchPrimary
-//             : context.surfaceColors.textSecondary,
-//         fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
-//         fontSize: 13,
-//       ),
-//     );
-//   }
-// }

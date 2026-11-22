@@ -4,14 +4,13 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
-/// Reads the app's existing nutrition profile and meal schema for the signed-in
-/// user. The provider never accepts a user ID from a prompt or caller.
+
 class NutritionContextProvider {
   NutritionContextProvider({
     required FirebaseFirestore firestore,
     required FirebaseAuth auth,
   }) : _firestore = firestore,
-       _auth = auth;
+        _auth = auth;
 
   final FirebaseFirestore _firestore;
   final FirebaseAuth _auth;

@@ -4,11 +4,7 @@ import 'theme_builder.dart';
 import 'theme_colors.dart';
 import 'theme_extensions.dart';
 
-/// Builds the dark-mode [ThemeData] for NutriVision.
-///
-/// One consistent deep-slate language: canvas `#0B1120`, cards `#151F32`,
-/// nested `#1E293B`, borders `#334155`. All tokens are explicit (no
-/// `fromSeed`), so no stray tonal colors leak in.
+
 class DarkTheme {
   DarkTheme._();
 

@@ -22,7 +22,7 @@ import '../../features/meal_analysis/presentation/cubit/meal_analysis_cubit.dart
 final getIt = GetIt.instance;
 
 Future<void> initMealAnalysisInjection() async {
-  // Data Sources
+
 
   getIt.registerLazySingleton<MealAnalysisRemoteDataSource>(
     () => MealAnalysisRemoteDataSourceImpl(
@@ -39,7 +39,7 @@ Future<void> initMealAnalysisInjection() async {
     ),
   );
 
-  // Repository
+
 
   getIt.registerLazySingleton<MealAnalysisRepository>(
     () => MealAnalysisRepositoryImpl(
@@ -48,7 +48,7 @@ Future<void> initMealAnalysisInjection() async {
     ),
   );
 
-  // Use Cases
+
 
   getIt.registerLazySingleton(
     () => AnalyzeMealFromText(getIt<MealAnalysisRepository>()),
@@ -70,7 +70,7 @@ Future<void> initMealAnalysisInjection() async {
     () => SaveMealAnalysis(getIt<MealAnalysisRepository>()),
   );
 
-  // Cubit
+
 
   getIt.registerFactory(
     () => MealAnalysisCubit(

@@ -1,6 +1,6 @@
 import 'package:nutri_vision/features/meal_analysis/domain/entities/meal_analysis_result.dart';
 
-/// One insight row. Either backend [text] or localized keys with [params].
+
 class MealInsight {
   const MealInsight.text(this.text, {this.isWarning = false})
     : titleKey = null,
@@ -21,7 +21,7 @@ class MealInsight {
   final bool isWarning;
 }
 
-/// Builds insight rows only from analysis data returned by the backend.
+
 List<MealInsight> buildMealInsights(MealAnalysisResult result) {
   return [
     for (final text in result.nutritionInsights) MealInsight.text(text),

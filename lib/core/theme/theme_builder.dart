@@ -6,9 +6,7 @@ import 'theme_dimensions.dart';
 import 'theme_extensions.dart';
 import 'theme_text_styles.dart';
 
-/// Shared [ThemeData] factory. `LightTheme` / `DarkTheme` only supply
-/// tokens (ColorScheme + extensions); every component theme lives here so
-/// both modes stay structurally identical.
+
 class ThemeBuilder {
   ThemeBuilder._();
 

@@ -24,18 +24,6 @@ class MealAnalysisRouteArguments {
   final String? userId;
 }
 
-/// Meal analysis result screen.
-///
-/// Provide either:
-/// * [initialResult] — e.g. right after an analysis finished elsewhere; or
-/// * [analysisId] + [userId] — the page loads it through the existing
-///   [MealAnalysisCubit] (`getAnalysisById`).
-///
-/// The page only builds the screen body inside a minimal [Scaffold]. When the
-/// app shell (adaptive navigation) exists, reuse [MealAnalysisContent] inside
-/// it instead of duplicating navigation here.
-///
-/// Optional callbacks let owning features add actions to the result screen.
 class MealAnalysisPage extends StatelessWidget {
   const MealAnalysisPage({
     super.key,
