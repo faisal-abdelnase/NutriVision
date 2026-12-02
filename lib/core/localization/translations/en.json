@@ -270,5 +270,16 @@
   "recipeSubstitutions": "Ingredient substitutions",
   "recipeTimeDetails": "Prep: {prep} min · Cook: {cook} min · Serves: {servings}",
   "recipeDifficulty": "Difficulty: {value}",
-  "recipeNutritionEstimate": "Nutrition values are estimates per serving."
+  "recipeNutritionEstimate": "Nutrition values are estimates per serving.",
+
+  "Dashboard": "Dashboard",
+  "AI Coach": "AI Coach",
+  "Meal Analysis": "Meal Analysis",
+  "profile": "Profile",
+  "settings": "Settings",
+  "meal History": "Meal History",
+  "Notification": "Notification",
+  "Create Recipe": "Create Recipe",
+  "AddMeal": "Add Meal",
+  "Progress": "Progress"
 }

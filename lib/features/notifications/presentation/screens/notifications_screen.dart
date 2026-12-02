@@ -14,48 +14,50 @@ class NotificationsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider.value(
       value: sl<NotificationsCubit>()
-            ..start(FirebaseAuth.instance.currentUser!.uid),
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('الإشعارات'),
-          actions: [
-            IconButton(
-              tooltip: 'تحديد الكل كمقروء',
-              icon: const Icon(Icons.done_all),
-              onPressed: () =>
-                  context.read<NotificationsCubit>().markAllAsRead(),
-            ),
-            IconButton(
-              tooltip: 'مسح الكل',
-              icon: const Icon(Icons.delete_sweep_outlined),
-              onPressed: () => _confirmClear(context),
-            ),
-            IconButton(
-              tooltip: 'الإعدادات',
-              icon: const Icon(Icons.tune),
-              onPressed: () => _openSettings(context),
-            ),
-          ],
-        ),
-        body: BlocBuilder<NotificationsCubit, NotificationsState>(
-          builder: (context, state) {
-            if (state.isLoading) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            if (state.error != null && state.items.isEmpty) {
-              return Center(child: Text(state.error!));
-            }
-            if (state.items.isEmpty) {
-              return const Center(child: Text('لا توجد إشعارات بعد'));
-            }
-            return ListView.separated(
-              padding: const EdgeInsets.all(16),
-              itemCount: state.items.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 8),
-              itemBuilder: (context, i) =>
-                  NotificationTile(item: state.items[i]),
-            );
-          },
+        ..start(FirebaseAuth.instance.currentUser!.uid),
+      child: Builder(
+        builder: (context) => Scaffold(
+          appBar: AppBar(
+            title: const Text('الإشعارات'),
+            actions: [
+              IconButton(
+                tooltip: 'تحديد الكل كمقروء',
+                icon: const Icon(Icons.done_all),
+                onPressed: () =>
+                    context.read<NotificationsCubit>().markAllAsRead(),
+              ),
+              IconButton(
+                tooltip: 'مسح الكل',
+                icon: const Icon(Icons.delete_sweep_outlined),
+                onPressed: () => _confirmClear(context),
+              ),
+              IconButton(
+                tooltip: 'الإعدادات',
+                icon: const Icon(Icons.tune),
+                onPressed: () => _openSettings(context),
+              ),
+            ],
+          ),
+          body: BlocBuilder<NotificationsCubit, NotificationsState>(
+            builder: (context, state) {
+              if (state.isLoading) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (state.error != null && state.items.isEmpty) {
+                return Center(child: Text(state.error!));
+              }
+              if (state.items.isEmpty) {
+                return const Center(child: Text('لا توجد إشعارات بعد'));
+              }
+              return ListView.separated(
+                padding: const EdgeInsets.all(16),
+                itemCount: state.items.length,
+                separatorBuilder: (_, _) => const SizedBox(height: 8),
+                itemBuilder: (context, i) =>
+                    NotificationTile(item: state.items[i]),
+              );
+            },
+          ),
         ),
       ),
     );

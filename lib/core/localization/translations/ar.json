@@ -269,5 +269,16 @@
   "recipeSubstitutions": "بدائل المكونات",
   "recipeTimeDetails": "التحضير: {prep} دقيقة · الطهي: {cook} دقيقة · الحصص: {servings}",
   "recipeDifficulty": "مستوى الصعوبة: {value}",
-  "recipeNutritionEstimate": "القيم الغذائية تقديرية لكل حصة."
+  "recipeNutritionEstimate": "القيم الغذائية تقديرية لكل حصة.",
+
+  "Dashboard": "لوحة التحكم",
+  "AI Coach": "المدرب الذكي",
+  "Meal Analysis": "تحليل الوجبات",
+  "profile": "الملف الشخصي",
+  "settings": "الإعدادات",
+  "meal History": "سجل الوجبات",
+  "Notification": "الإشعارات",
+  "Create Recipe": "إنشاء وصفة",
+  "AddMeal": "إضافة وجبة",
+  "Progress": "التقدم"
 }

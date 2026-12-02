@@ -54,18 +54,18 @@ class _AppShellState extends State<AppShell> {
       AdaptiveNavItem(
         icon: Icons.dashboard_outlined,
         selectedIcon: Icons.dashboard,
-        label: context.tr('navDashboard'),
+        label: context.tr('Dashboard'),
       ),
       AdaptiveNavItem(
         icon: Icons.show_chart,
         selectedIcon: Icons.insights,
-        label: context.tr('navProgress'),
+        label: context.tr('Progress'),
       ),
 
       AdaptiveNavItem(
         icon: Icons.add_circle_outline,
         selectedIcon: Icons.add_circle,
-        label: context.tr('navAddMeal'),
+        label: context.tr('AddMeal'),
       ),
 
       AdaptiveNavItem(
@@ -76,7 +76,7 @@ class _AppShellState extends State<AppShell> {
       AdaptiveNavItem(
         icon: Icons.smart_toy_outlined,
         selectedIcon: Icons.smart_button_sharp,
-        label: context.tr('navMaleAnalaysis'),
+        label: context.tr('AI Coach'),
       ),
 
       AdaptiveNavItem(
