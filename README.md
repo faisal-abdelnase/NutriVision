@@ -68,19 +68,19 @@ The following screenshots demonstrate the application's main interfaces and feat
 
 ### Authentication
 
-\<p align="center">   \<img src="assets/screenshots/Auth.jpg" width="45%" alt="Auth"/> \</p>
+/<p align="center">   /<img src="assets/screenshots/Auth.jpg" width="45%" alt="Auth"/> /</p>
 
 ### Dashboard & Nutrition Tracking
 
-\<p align="center">   \<img src="assets/screenshots/dashobard.png" width="45%" alt="NutriVision Dashboard"/>   \<img src="assets/screenshots/meal traking.jpg" width="45%" alt="Meal Tracking"/> \</p>
+/<p align="center">   /<img src="assets/screenshots/dashobard.png" width="45%" alt="NutriVision Dashboard"/>   /<img src="assets/screenshots/meal traking.jpg" width="45%" alt="Meal Tracking"/> /</p>
 
 ### AI-Powered Features
 
-\<p align="center">   \<img src="assets/screenshots/ai coach.png" width="45%" alt="AI Nutrition Coach"/> \</p>
+/<p align="center">   /<img src="assets/screenshots/ai coach.png" width="45%" alt="AI Nutrition Coach"/> /</p>
 
 ### Recipes & Progress
 
-\<p align="center">   \<img src="assets/screenshots/create recipe.png" width="45%" alt="AI Recipe Generator"/>   \<img src="assets/screenshots/progrees.png" width="45%" alt="Nutrition Progress"/> \</p>
+/<p align="center">   /<img src="assets/screenshots/create recipe.png" width="45%" alt="AI Recipe Generator"/>   /<img src="assets/screenshots/progrees.png" width="45%" alt="Nutrition Progress"/> /</p>
 
 
 
