@@ -33,7 +33,8 @@ class NutritionProfileCubit extends Cubit<NutritionProfileState> {
   }) : super(const NutritionProfileInitial());
 
   Future<void> loadInitialProfile({String? userId}) async {
-    final uid = userId ?? 'guest_user';
+    final uid = userId;
+    if (uid == null || uid.isEmpty) return;
     try {
       final profile = await getNutritionProfile(userId: uid);
       if (profile != null) {
@@ -62,7 +63,6 @@ class NutritionProfileCubit extends Cubit<NutritionProfileState> {
   }
 
   Future<void> createProfile({required NutritionProfile profile}) async {
-    _cachedProfile = profile;
     emit(const NutritionProfileLoading());
 
     try {

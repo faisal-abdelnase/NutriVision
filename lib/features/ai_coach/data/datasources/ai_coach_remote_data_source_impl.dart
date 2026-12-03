@@ -276,10 +276,6 @@ Provide a clear, friendly, personalized response.
 
     Query<Map<String, dynamic>> query = _conversations(userId);
 
-    if (!includeArchived) {
-      query = query.where('isArchived', isEqualTo: false);
-    }
-
     query = query.orderBy('updatedAt', descending: true);
 
     if (page > 1) {
@@ -292,7 +288,12 @@ Provide a clear, friendly, personalized response.
 
     final snapshot = await query.limit(pageSize).get();
 
-    return snapshot.docs.map(CoachConversationModel.fromFirestore).toList();
+    final conversations = snapshot.docs
+        .map(CoachConversationModel.fromFirestore)
+        .toList();
+    return includeArchived
+        ? conversations
+        : conversations.where((item) => !item.isArchived).toList();
   }
 
   @override
@@ -328,14 +329,34 @@ Provide a clear, friendly, personalized response.
     required List<String> referencedMealIds,
     required String? goal,
   }) async {
+    final authenticatedUser = FirebaseAuth.instance.currentUser;
+    if (authenticatedUser == null || authenticatedUser.uid != userId) {
+      throw StateError('The authenticated user does not match this request.');
+    }
+    final context = await nutritionContext
+        .fetchForQuestion('nutrition recommendations')
+        .timeout(const Duration(seconds: 12));
+    final profile = context['profile'] is Map
+        ? Map<String, dynamic>.from(context['profile'] as Map)
+        : const <String, dynamic>{};
+    final latestPreferences =
+        (profile['dietaryPreferences'] as List?)
+            ?.whereType<String>()
+            .toList() ??
+        const <String>[];
+    final latestAllergies =
+        (profile['allergies'] as List?)?.whereType<String>().toList() ??
+        const <String>[];
+    final latestGoal = profile['goal'] as String? ?? goal;
     final prompt =
         '''
 You are NutriVision's nutrition assistant.
 Generate general nutrition guidance, not a medical diagnosis.
 
-User goal: ${goal ?? 'General healthy eating'}
-Dietary preferences: ${dietaryPreferences.join(', ')}
-Allergies: ${allergies.join(', ')}
+Verified current nutrition context (JSON): ${jsonEncode(context)}
+User goal: ${latestGoal ?? 'Not recorded'}
+Dietary preferences: ${latestPreferences.isEmpty ? 'Not recorded' : latestPreferences.join(', ')}
+Allergies: ${latestAllergies.isEmpty ? 'Not recorded' : latestAllergies.join(', ')}
 Referenced meal IDs: ${referencedMealIds.join(', ')}
 
 Return ONLY valid JSON with these keys:
@@ -358,10 +379,10 @@ Treat listed allergies seriously and advise professional care for medical concer
     // Implemented in the next section with strict JSON parsing.
     return _parseAdvice(
       userId: userId,
-      dietaryPreferences: dietaryPreferences,
-      allergies: allergies,
+      dietaryPreferences: latestPreferences,
+      allergies: latestAllergies,
       referencedMealIds: referencedMealIds,
-      goal: goal,
+      goal: latestGoal,
       generatedText: text,
     );
   }

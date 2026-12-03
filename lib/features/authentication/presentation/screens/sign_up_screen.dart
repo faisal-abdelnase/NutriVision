@@ -12,7 +12,6 @@ import '../widgets/auth_widgets.dart';
 import '../cubit/auth_cubit.dart';
 import '../cubit/auth_state.dart';
 
-
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({
     super.key,
@@ -22,7 +21,6 @@ class SignUpScreen extends StatefulWidget {
     this.onBackPressed,
     this.isLoading = false,
   });
-
 
   final void Function(String fullName, String email, String password)?
   onSignUpPressed;
@@ -85,11 +83,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
     return BlocListener<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is AuthAuthenticated) {
-      Navigator.pushReplacementNamed(
-        context,
-        RouteNames.infoCompletion,
-      );
-    }
+          Navigator.pushReplacementNamed(context, RouteNames.infoCompletion);
+        }
       },
       child: Scaffold(
         appBar: AppBar(leading: BackButton(onPressed: widget.onBackPressed)),
@@ -104,7 +99,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -157,7 +151,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
 
                     SizedBox(height: ThemeDimensions.spaceLg),
-                    
+
                     AuthHeading(
                       title: context.tr('authCreateAccountTitle'),
                       subtitle: context.tr('authSignUpSubtitle'),
@@ -166,7 +160,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       AuthErrorMessage(message: authState.message),
                     const SizedBox(height: ThemeDimensions.spaceLg),
 
-                    
                     TextFormField(
                       controller: _nameController,
                       textInputAction: TextInputAction.next,
@@ -180,7 +173,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                     const SizedBox(height: ThemeDimensions.spaceMd),
 
-                    
                     TextFormField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
@@ -194,7 +186,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                     const SizedBox(height: ThemeDimensions.spaceMd),
 
-                    
                     TextFormField(
                       controller: _passwordController,
                       obscureText: _obscure,
@@ -218,7 +209,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                     const SizedBox(height: ThemeDimensions.space12),
 
-                    
                     ClipRRect(
                       borderRadius: ThemeDimensions.borderRadiusPill,
                       child: LinearProgressIndicator(
@@ -257,7 +247,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                     const SizedBox(height: ThemeDimensions.spaceMd),
 
-                    
                     TextFormField(
                       controller: _confirmController,
                       obscureText: _obscureConfirm,
@@ -282,7 +271,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                     const SizedBox(height: ThemeDimensions.spaceSm),
 
-                    
                     InkWell(
                       onTap: () => setState(() => _acceptTerms = !_acceptTerms),
                       borderRadius: ThemeDimensions.borderRadiusMedium,
@@ -313,7 +301,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                     const SizedBox(height: ThemeDimensions.spaceMd),
 
-                    
                     AuthSubmitButton(
                       label: context.tr('authSignUp'),
                       isLoading: isLoading,
@@ -333,6 +320,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 context.read<AuthCubit>().signUp(
                                   email: email,
                                   password: _passwordController.text,
+                                  displayName: name,
                                 );
                                 _emailController.clear();
                                 _passwordController.clear();
@@ -343,18 +331,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                     const SizedBox(height: ThemeDimensions.spaceLg),
 
-                    
                     const AuthDivider(),
                     const SizedBox(height: ThemeDimensions.spaceMd),
 
-                    
                     AuthGoogleButton(
-                      onPressed: widget.onGooglePressed ??
+                      onPressed:
+                          widget.onGooglePressed ??
                           () => context.read<AuthCubit>().signInWithGoogle(),
                     ),
                     const SizedBox(height: ThemeDimensions.spaceLg),
 
-                    
                     Wrap(
                       alignment: WrapAlignment.center,
                       crossAxisAlignment: WrapCrossAlignment.center,

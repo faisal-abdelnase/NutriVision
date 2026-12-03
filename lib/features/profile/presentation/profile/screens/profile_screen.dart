@@ -2,12 +2,12 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nutri_vision/core/adaptive/adaptive_dialog.dart' as adaptive;
-import 'package:nutri_vision/core/utils/formatters.dart';
 import 'package:nutri_vision/core/widgets/content_container.dart';
 import 'package:nutri_vision/core/widgets/state_message_view.dart';
 import 'package:nutri_vision/features/profile/domain/entities/user_profile.dart';
 import 'package:nutri_vision/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:nutri_vision/features/profile/presentation/cubit/profile_state.dart';
+import 'package:nutri_vision/features/nutrition_profile/presentation/cubit/nutrition_profile_cubit.dart';
 
 
 import '../widgets/edit_profile_form.dart';
@@ -43,6 +43,11 @@ class ProfileScreen extends StatelessWidget {
         },
         builder: (context, state) {
           final profile = state.profile;
+          final nutrition = context
+              .watch<NutritionProfileCubit>()
+              .currentProfile;
+          final age = nutrition?.age?.toString();
+          final weight = nutrition?.weightKg;
 
           if (profile == null) {
             if (state.status == ProfileStatus.failure) {
@@ -89,15 +94,15 @@ class ProfileScreen extends StatelessWidget {
                       const Divider(),
                       ProfileInfoTile(
                           icon: Icons.cake_outlined,
-                          label: 'Date of birth',
-                          value: profile.dateOfBirth == null
-                              ? null
-                              : Formatters.date(profile.dateOfBirth!)),
+                          label: 'Age',
+                          value: age),
                       const Divider(),
                       ProfileInfoTile(
-                          icon: Icons.wc_outlined,
-                          label: 'Gender',
-                          value: profile.gender),
+                          icon: Icons.monitor_weight_outlined,
+                          label: 'Weight',
+                          value: weight == null
+                              ? null
+                              : '${weight.toStringAsFixed(1)} kg'),
                       const Divider(),
                       ProfileInfoTile(
                           icon: Icons.info_outline,

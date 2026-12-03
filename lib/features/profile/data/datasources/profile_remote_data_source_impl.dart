@@ -11,14 +11,28 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
   ProfileRemoteDataSourceImpl({required this.firestore, required this.auth});
 
   CollectionReference<Map<String, dynamic>> get _profiles =>
-      firestore.collection('nutrition_profiles');
+      firestore.collection('users');
 
   @override
   Future<UserProfileModel?> fetchUserProfile({required String userId}) async {
-    final snapshot = await _profiles.doc(userId).get();
+    final reference = _profiles.doc(userId);
+    var snapshot = await reference.get();
 
     if (!snapshot.exists || snapshot.data() == null) {
-      return null;
+      final user = auth.currentUser;
+      if (user == null || user.uid != userId) return null;
+      await reference.set({
+        'uid': userId,
+        'email': user.email,
+        if (user.displayName?.trim().isNotEmpty == true)
+          'name': user.displayName!.trim(),
+        if (user.photoURL?.trim().isNotEmpty == true) 'photoUrl': user.photoURL,
+        'createdAt': user.metadata.creationTime == null
+            ? FieldValue.serverTimestamp()
+            : Timestamp.fromDate(user.metadata.creationTime!),
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true));
+      snapshot = await reference.get();
     }
 
     return UserProfileModel.fromJson(snapshot.data()!);
@@ -44,9 +58,37 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
       updatedAt: DateTime.now(),
     );
 
-    await _profiles
-        .doc(profile.userId)
-        .set(updatedProfile.toJson(), SetOptions(merge: true));
+    final reference = _profiles.doc(profile.userId);
+    final exists = (await reference.get()).exists;
+    final data = <String, dynamic>{
+      'uid': profile.userId,
+      'updatedAt': FieldValue.serverTimestamp(),
+      if (profile.fullName.trim().isNotEmpty) 'name': profile.fullName.trim(),
+      if (profile.email.trim().isNotEmpty) 'email': profile.email.trim(),
+      if (!exists) 'createdAt': FieldValue.serverTimestamp(),
+      if (profile.phoneNumber?.trim().isNotEmpty == true)
+        'phoneNumber': profile.phoneNumber!.trim(),
+      if (profile.phoneNumber == null) 'phoneNumber': FieldValue.delete(),
+      if (profile.bio?.trim().isNotEmpty == true) 'bio': profile.bio!.trim(),
+      if (profile.bio == null) 'bio': FieldValue.delete(),
+      if (profile.profilePhotoUrl?.trim().isNotEmpty == true)
+        'photoUrl': profile.profilePhotoUrl,
+      if (profile.profilePhotoUrl == null) 'photoUrl': FieldValue.delete(),
+    };
+    await reference.set(data, SetOptions(merge: true));
+    final currentUser = auth.currentUser;
+    if (currentUser?.uid == profile.userId) {
+      if (currentUser!.displayName != profile.fullName) {
+        await currentUser.updateDisplayName(profile.fullName);
+      }
+      if (profile.profilePhotoUrl == null && currentUser.photoURL != null) {
+        await currentUser.updatePhotoURL(null);
+      }
+      if (profile.profilePhotoUrl?.trim().isNotEmpty == true &&
+          currentUser.photoURL != profile.profilePhotoUrl) {
+        await currentUser.updatePhotoURL(profile.profilePhotoUrl);
+      }
+    }
 
     return updatedProfile;
   }
@@ -78,6 +120,7 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
 
     await currentUser.reauthenticateWithCredential(credential);
 
+    await firestore.collection('nutrition_profiles').doc(userId).delete();
     await _profiles.doc(userId).delete();
 
     await currentUser.delete();

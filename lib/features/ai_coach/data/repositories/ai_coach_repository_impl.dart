@@ -25,6 +25,7 @@ class AiCoachRepositoryImpl implements AiCoachRepository {
     final List<CoachMessageModel> context;
     try {
       context = await localDataSource.getCachedConversationMessages(
+        userId: userId,
         conversationId: conversationId,
       );
     } catch (error, stackTrace) {
@@ -79,6 +80,7 @@ class AiCoachRepositoryImpl implements AiCoachRepository {
 
     try {
       await localDataSource.cacheConversationMessages(
+        userId: userId,
         conversationId: conversationId,
         messages: [...context, userMessage, assistantMessage]
           ..sort((a, b) => a.createdAt.compareTo(b.createdAt)),
@@ -92,7 +94,6 @@ class AiCoachRepositoryImpl implements AiCoachRepository {
       );
     }
 
-
     try {
       final latest = await remoteDataSource.fetchConversationHistory(
         userId: userId,
@@ -102,6 +103,7 @@ class AiCoachRepositoryImpl implements AiCoachRepository {
       );
 
       await localDataSource.cacheConversationMessages(
+        userId: userId,
         conversationId: conversationId,
         messages: latest,
       );
@@ -134,6 +136,7 @@ class AiCoachRepositoryImpl implements AiCoachRepository {
 
       if (page == 1) {
         await localDataSource.cacheConversationMessages(
+          userId: userId,
           conversationId: conversationId,
           messages: remote,
         );
@@ -143,6 +146,7 @@ class AiCoachRepositoryImpl implements AiCoachRepository {
     } catch (_) {
       if (page == 1) {
         final cached = await localDataSource.getCachedConversationMessages(
+          userId: userId,
           conversationId: conversationId,
         );
 
@@ -229,6 +233,7 @@ class AiCoachRepositoryImpl implements AiCoachRepository {
     );
 
     await localDataSource.clearConversationCache(
+      userId: userId,
       conversationId: conversationId,
     );
 

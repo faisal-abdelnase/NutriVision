@@ -16,26 +16,50 @@ class AiCoachLocalDataSourceImpl implements AiCoachLocalDataSource {
     required this.adviceBox,
   });
 
-  String _messagesKey(String id) => 'conversation_$id';
+  String _messagesKey(String userId, String id) =>
+      'user_${userId}_conversation_$id';
   String _conversationsKey(String id) => 'user_$id';
   String _adviceKey(String id) => 'user_$id';
 
   @override
   Future<void> cacheConversationMessages({
+    required String userId,
     required String conversationId,
     required List<CoachMessageModel> messages,
   }) async {
     await messagesBox.put(
-      _messagesKey(conversationId),
+      _messagesKey(userId, conversationId),
       messages.map((item) => item.toJson()).toList(),
     );
   }
 
   @override
   Future<List<CoachMessageModel>> getCachedConversationMessages({
+    required String userId,
     required String conversationId,
   }) async {
-    final raw = messagesBox.get(_messagesKey(conversationId));
+    final scopedKey = _messagesKey(userId, conversationId);
+    var raw = messagesBox.get(scopedKey);
+    if (raw == null) {
+      // Read and safely adopt the pre-user-scoped cache format for offline users.
+      final legacyKey = 'conversation_$conversationId';
+      final legacy = messagesBox.get(legacyKey);
+      if (legacy is List) {
+        final owned = _readModels(
+          legacy,
+          CoachMessageModel.fromJson,
+        ).where((message) => message.userId == userId).toList();
+        if (owned.isNotEmpty) {
+          await cacheConversationMessages(
+            userId: userId,
+            conversationId: conversationId,
+            messages: owned,
+          );
+          await messagesBox.delete(legacyKey);
+          raw = owned.map((message) => message.toJson()).toList();
+        }
+      }
+    }
     if (raw is! List) return [];
 
     return _readModels(raw, CoachMessageModel.fromJson)
@@ -96,12 +120,21 @@ class AiCoachLocalDataSourceImpl implements AiCoachLocalDataSource {
   }
 
   @override
-  Future<void> clearConversationCache({required String conversationId}) async {
-    await messagesBox.delete(_messagesKey(conversationId));
+  Future<void> clearConversationCache({
+    required String userId,
+    required String conversationId,
+  }) async {
+    await messagesBox.delete(_messagesKey(userId, conversationId));
   }
 
   @override
   Future<void> clearUserCoachCache({required String userId}) async {
+    final messageKeys = messagesBox.keys
+        .where(
+          (key) => key.toString().startsWith('user_${userId}_conversation_'),
+        )
+        .toList();
+    await messagesBox.deleteAll(messageKeys);
     await conversationsBox.delete(_conversationsKey(userId));
     await adviceBox.delete(_adviceKey(userId));
   }
@@ -115,9 +148,7 @@ class AiCoachLocalDataSourceImpl implements AiCoachLocalDataSource {
       if (item is! Map) continue;
       try {
         models.add(parse(Map<String, dynamic>.from(item)));
-      } catch (_) {
-        
-      }
+      } catch (_) {}
     }
     return models;
   }

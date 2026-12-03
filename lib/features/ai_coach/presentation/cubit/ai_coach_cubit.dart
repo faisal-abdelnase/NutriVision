@@ -30,13 +30,11 @@ class AiCoachCubit extends Cubit<AiCoachState> {
 
   static const int pageSize = 20;
 
-  
   static const String localMessagePrefix = 'local-';
 
   static bool isLocalMessage(CoachMessage message) =>
       message.id.startsWith(localMessagePrefix);
 
- 
   Future<void> startSession({
     required String userId,
     required String newConversationTitle,
@@ -101,6 +99,8 @@ class AiCoachCubit extends Cubit<AiCoachState> {
           ],
           currentConversation: conversation,
           messages: const [],
+          isSending: false,
+          isLoadingMore: false,
           hasMoreMessages: true,
           clearError: true,
           clearNutritionAdvice: true,
@@ -128,6 +128,8 @@ class AiCoachCubit extends Cubit<AiCoachState> {
         status: AiCoachStatus.loading,
         currentConversation: conversation,
         messages: const [],
+        isLoadingMore: false,
+        isSending: false,
         hasMoreMessages: true,
         clearError: true,
         clearNutritionAdvice: true,
@@ -161,6 +163,8 @@ class AiCoachCubit extends Cubit<AiCoachState> {
         pageSize: pageSize,
       );
 
+      if (state.currentConversation?.id != conversationId) return;
+
       final combined = page == 1 ? result : [...result, ...state.messages];
 
       emit(
@@ -172,6 +176,7 @@ class AiCoachCubit extends Cubit<AiCoachState> {
         ),
       );
     } catch (error) {
+      if (state.currentConversation?.id != conversationId) return;
       emit(
         state.copyWith(
           status: page == 1 ? AiCoachStatus.failure : state.status,
@@ -182,7 +187,6 @@ class AiCoachCubit extends Cubit<AiCoachState> {
     }
   }
 
-  
   Future<void> loadEarlierMessages({required String userId}) async {
     final conversation = state.currentConversation;
     if (conversation == null) return;
@@ -208,7 +212,6 @@ class AiCoachCubit extends Cubit<AiCoachState> {
       return;
     }
 
-    
     final pending = CoachMessage(
       id: '$localMessagePrefix${DateTime.now().microsecondsSinceEpoch}',
       conversationId: conversation.id,
@@ -246,10 +249,8 @@ class AiCoachCubit extends Cubit<AiCoachState> {
         ),
       );
 
-      await _reconcileLatest(
-        userId: userId,
-        conversationId: conversation.id,
-      );
+      await _reconcileLatest(userId: userId, conversationId: conversation.id);
+      await _refreshConversationList(userId: userId);
     } catch (error, stackTrace) {
       AiCoachDiagnostics.failure(
         'AiCoachCubit.sendMessage',
@@ -261,15 +262,15 @@ class AiCoachCubit extends Cubit<AiCoachState> {
       emit(
         state.copyWith(
           isSending: false,
-          messages:
-              state.messages.where((item) => item.id != pending.id).toList(),
+          messages: state.messages
+              .where((item) => item.id != pending.id)
+              .toList(),
           errorMessage: error.toString(),
         ),
       );
     }
   }
 
-  
   Future<void> _reconcileLatest({
     required String userId,
     required String conversationId,
@@ -297,8 +298,20 @@ class AiCoachCubit extends Cubit<AiCoachState> {
       );
 
       emit(state.copyWith(messages: _sorted([...older, ...latest])));
+    } catch (_) {}
+  }
+
+  Future<void> _refreshConversationList({required String userId}) async {
+    try {
+      final conversations = await getUserConversations(
+        userId: userId,
+        page: 1,
+        pageSize: pageSize,
+        includeArchived: false,
+      );
+      emit(state.copyWith(conversations: conversations));
     } catch (_) {
-    
+      // The successful exchange remains visible; the next history load refreshes it.
     }
   }
 

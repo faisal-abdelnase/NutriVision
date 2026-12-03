@@ -6,6 +6,7 @@ import '../../../../core/theme/theme_colors.dart';
 import '../../../../core/theme/theme_extensions.dart';
 import '../../domain/entities/nutrition_profile.dart';
 import '../cubit/nutrition_profile_cubit.dart';
+import '../cubit/nutrition_profile_state.dart';
 import '../models/info_completion_state.dart';
 import '../widgets/info_stepper_header.dart';
 import '../widgets/info_top_app_bar.dart';
@@ -81,11 +82,14 @@ class _InfoCompletionPageState extends State<InfoCompletionPage> {
   }
 
   Future<void> _handleComplete() async {
-    String uid = 'guest_user';
-    try {
-      uid = FirebaseAuth.instance.currentUser?.uid ?? 'guest_user';
-    } catch (_) {
-      uid = 'guest_user';
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null || uid.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Sign in before saving your nutrition profile.'),
+        ),
+      );
+      return;
     }
 
     final profile = NutritionProfile(
@@ -103,11 +107,20 @@ class _InfoCompletionPageState extends State<InfoCompletionPage> {
       updatedAt: DateTime.now(),
     );
 
-    try {
-      await context.read<NutritionProfileCubit>().createProfile(
-        profile: profile,
-      );
-    } catch (_) {}
+    final profileCubit = context.read<NutritionProfileCubit>();
+    await profileCubit.createProfile(profile: profile);
+    if (profileCubit.state is NutritionProfileError) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              (profileCubit.state as NutritionProfileError).message,
+            ),
+          ),
+        );
+      }
+      return;
+    }
 
     if (!mounted) return;
 

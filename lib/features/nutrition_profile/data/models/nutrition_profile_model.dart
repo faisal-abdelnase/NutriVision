@@ -76,16 +76,18 @@ class NutritionProfileModel extends NutritionProfile {
   Map<String, dynamic> toJson() {
     return {
       'userId': userId,
-      'age': age,
-      'heightCm': heightCm,
-      'weightKg': weightKg,
-      'goal': goal,
-      'dailyCalorieTarget': dailyCalorieTarget,
-      'proteinTargetGrams': proteinTargetGrams,
-      'carbohydrateTargetGrams': carbohydrateTargetGrams,
-      'fatTargetGrams': fatTargetGrams,
-      'dietaryPreferences': dietaryPreferences,
-      'allergies': allergies,
+      if (age != null) 'age': age,
+      if (heightCm != null) 'heightCm': heightCm,
+      if (weightKg != null) 'weightKg': weightKg,
+      if (goal != null && goal!.isNotEmpty) 'goal': goal,
+      if (dailyCalorieTarget != null) 'dailyCalorieTarget': dailyCalorieTarget,
+      if (proteinTargetGrams != null) 'proteinTargetGrams': proteinTargetGrams,
+      if (carbohydrateTargetGrams != null)
+        'carbohydrateTargetGrams': carbohydrateTargetGrams,
+      if (fatTargetGrams != null) 'fatTargetGrams': fatTargetGrams,
+      if (dietaryPreferences.isNotEmpty)
+        'dietaryPreferences': dietaryPreferences,
+      if (allergies.isNotEmpty) 'allergies': allergies,
       'updatedAt': Timestamp.fromDate(updatedAt ?? DateTime.now()),
     };
   }

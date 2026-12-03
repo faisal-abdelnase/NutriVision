@@ -4,13 +4,12 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
-
 class NutritionContextProvider {
   NutritionContextProvider({
     required FirebaseFirestore firestore,
     required FirebaseAuth auth,
   }) : _firestore = firestore,
-        _auth = auth;
+       _auth = auth;
 
   final FirebaseFirestore _firestore;
   final FirebaseAuth _auth;
@@ -51,7 +50,8 @@ class NutritionContextProvider {
       final profileContext = <String, dynamic>{
         'userId': uid,
         if (profile['age'] != null) 'age': profile['age'],
-        if (user['gender'] != null) 'gender': user['gender'],
+        if (user['name'] != null || user['fullName'] != null)
+          'name': user['name'] ?? user['fullName'],
         if (profile['heightCm'] != null) 'heightCm': profile['heightCm'],
         if (profile['weightKg'] != null) 'weightKg': profile['weightKg'],
         if (profile['goal'] != null) 'goal': profile['goal'],

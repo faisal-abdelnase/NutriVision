@@ -14,6 +14,7 @@ import '../../../dashboard/presentation/screens/dashboard_screen.dart';
 import '../../../meal_tracking/presentation/addmeal/screens/add_meal_screen.dart';
 import '../../../meal_tracking/presentation/cubit/meal_cubit.dart';
 import '../../../meal_tracking/presentation/meal_history/screens/meal_history_screen.dart';
+import '../../../profile/presentation/cubit/profile_cubit.dart';
 import '../../../profile/presentation/profile/screens/profile_screen.dart';
 import '../../../profile/presentation/settings/screens/settings_screen.dart';
 import '../../../progress/presentation/cubit/progress_cubit.dart';
@@ -33,6 +34,7 @@ class _AppShellState extends State<AppShell> {
   late final MealCubit _meal = GetIt.instance<MealCubit>();
   int _index = 0;
   int _dashboardRefreshToken = 0;
+  static const _profileIndex = 7;
 
   @override
   void dispose() {
@@ -85,7 +87,6 @@ class _AppShellState extends State<AppShell> {
         label: context.tr('Create Recipe'),
       ),
 
-      
       AdaptiveNavItem(
         icon: Icons.notifications_outlined,
         selectedIcon: Icons.notifications,
@@ -132,6 +133,9 @@ class _AppShellState extends State<AppShell> {
                 now.day,
               ).add(const Duration(days: 1)),
             );
+          }
+          if (i == _profileIndex) {
+            context.read<ProfileCubit>().loadProfile(uid);
           }
         },
 

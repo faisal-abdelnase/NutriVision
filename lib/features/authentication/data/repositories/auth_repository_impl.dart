@@ -25,10 +25,12 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<AuthUser> signUp({
     required String email,
     required String password,
+    String? displayName,
   }) async {
     return await remoteDataSource.createUserWithEmailAndPassword(
       email: email,
       password: password,
+      displayName: displayName,
     );
   }
 

@@ -69,13 +69,18 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  Future<void> signUp({required String email, required String password}) async {
+  Future<void> signUp({
+    required String email,
+    required String password,
+    String? displayName,
+  }) async {
     emit(const AuthLoading());
 
     try {
       final AuthUser user = await signUpUseCase(
         email: email.trim(),
         password: password,
+        displayName: displayName?.trim(),
       );
 
       emit(AuthAuthenticated(user));

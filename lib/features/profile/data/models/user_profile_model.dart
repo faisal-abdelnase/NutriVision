@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 import '../../domain/entities/user_profile.dart';
 
 class UserProfileModel extends UserProfile {
@@ -21,16 +23,18 @@ class UserProfileModel extends UserProfile {
     DateTime? parseDate(dynamic value) {
       if (value == null) return null;
       if (value is DateTime) return value;
+      if (value is Timestamp) return value.toDate();
       if (value is String) return DateTime.tryParse(value);
       return null;
     }
 
     return UserProfileModel(
-      userId: json['userId'] as String,
-      fullName: json['fullName'] as String? ?? '',
+      userId: json['uid'] as String? ?? json['userId'] as String? ?? '',
+      fullName: json['name'] as String? ?? json['fullName'] as String? ?? '',
       email: json['email'] as String? ?? '',
       phoneNumber: json['phoneNumber'] as String?,
-      profilePhotoUrl: json['profilePhotoUrl'] as String?,
+      profilePhotoUrl:
+          json['photoUrl'] as String? ?? json['profilePhotoUrl'] as String?,
       bio: json['bio'] as String?,
       dateOfBirth: parseDate(json['dateOfBirth']),
       gender: json['gender'] as String?,
@@ -44,17 +48,12 @@ class UserProfileModel extends UserProfile {
 
   Map<String, dynamic> toJson() {
     return {
-      'userId': userId,
-      'fullName': fullName,
+      'uid': userId,
+      'name': fullName,
       'email': email,
       'phoneNumber': phoneNumber,
-      'profilePhotoUrl': profilePhotoUrl,
+      'photoUrl': profilePhotoUrl,
       'bio': bio,
-      'dateOfBirth': dateOfBirth?.toIso8601String(),
-      'gender': gender,
-      'preferredLanguage': preferredLanguage,
-      'preferredTheme': preferredTheme,
-      'notificationsEnabled': notificationsEnabled,
       'createdAt': createdAt.toIso8601String(),
       'updatedAt': updatedAt?.toIso8601String(),
     };

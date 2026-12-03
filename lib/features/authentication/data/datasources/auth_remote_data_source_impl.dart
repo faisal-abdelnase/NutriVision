@@ -46,27 +46,28 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   Future<void> _ensureUserProfile(User user) async {
     final reference = firestore.collection('users').doc(user.uid);
-    await firestore.runTransaction((transaction) async {
-      final snapshot = await transaction.get(reference);
-      if (snapshot.exists) return;
-
-      transaction.set(reference, {
-        'userId': user.uid,
-        'fullName': user.displayName ?? '',
-        'email': user.email ?? '',
-        'phoneNumber': null,
-        'profilePhotoUrl': user.photoURL,
-        'bio': null,
-        'dateOfBirth': null,
-        'gender': null,
-        'preferredLanguage': 'ar',
-        'preferredTheme': 'system',
-        'notificationsEnabled': true,
-        'createdAt': (user.metadata.creationTime ?? DateTime.now())
-            .toIso8601String(),
-        'updatedAt': null,
-      });
-    });
+    final existing = await reference.get();
+    final existingData = existing.data() ?? const <String, dynamic>{};
+    final displayName = user.displayName?.trim().isNotEmpty == true
+        ? user.displayName!.trim()
+        : (existingData['name'] as String? ??
+              existingData['fullName'] as String?);
+    final photoUrl = user.photoURL?.trim().isNotEmpty == true
+        ? user.photoURL
+        : (existingData['photoUrl'] as String? ??
+              existingData['profilePhotoUrl'] as String?);
+    final data = <String, dynamic>{
+      'uid': user.uid,
+      'updatedAt': FieldValue.serverTimestamp(),
+      if (user.email?.isNotEmpty == true) 'email': user.email,
+      if (displayName?.isNotEmpty == true) 'name': displayName,
+      if (photoUrl?.isNotEmpty == true) 'photoUrl': photoUrl,
+      if (!existing.exists)
+        'createdAt': user.metadata.creationTime == null
+            ? FieldValue.serverTimestamp()
+            : Timestamp.fromDate(user.metadata.creationTime!),
+    };
+    await reference.set(data, SetOptions(merge: true));
   }
 
   @override
@@ -88,6 +89,8 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       );
     }
 
+    await _ensureUserProfile(user);
+
     return AuthUserModel.fromFirebaseUser(user);
   }
 
@@ -95,6 +98,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   Future<AuthUserModel> createUserWithEmailAndPassword({
     required String email,
     required String password,
+    String? displayName,
   }) async {
     final credential = await firebaseAuth.createUserWithEmailAndPassword(
       email: email.trim(),
@@ -110,7 +114,15 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       );
     }
 
-    return AuthUserModel.fromFirebaseUser(user);
+    final cleanedName = displayName?.trim();
+    if (cleanedName != null && cleanedName.isNotEmpty) {
+      await user.updateDisplayName(cleanedName);
+      await user.reload();
+    }
+    final refreshedUser = firebaseAuth.currentUser ?? user;
+    await _ensureUserProfile(refreshedUser);
+
+    return AuthUserModel.fromFirebaseUser(refreshedUser);
   }
 
   @override

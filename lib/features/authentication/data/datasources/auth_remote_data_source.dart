@@ -11,6 +11,7 @@ abstract class AuthRemoteDataSource {
   Future<AuthUserModel> createUserWithEmailAndPassword({
     required String email,
     required String password,
+    String? displayName,
   });
 
   Future<void> signOut();

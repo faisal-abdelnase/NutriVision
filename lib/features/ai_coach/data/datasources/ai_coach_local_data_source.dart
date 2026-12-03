@@ -4,11 +4,13 @@ import '../models/nutrition_advice_model.dart';
 
 abstract class AiCoachLocalDataSource {
   Future<void> cacheConversationMessages({
+    required String userId,
     required String conversationId,
     required List<CoachMessageModel> messages,
   });
 
   Future<List<CoachMessageModel>> getCachedConversationMessages({
+    required String userId,
     required String conversationId,
   });
 
@@ -27,7 +29,10 @@ abstract class AiCoachLocalDataSource {
     required String userId,
   });
 
-  Future<void> clearConversationCache({required String conversationId});
+  Future<void> clearConversationCache({
+    required String userId,
+    required String conversationId,
+  });
 
   Future<void> clearUserCoachCache({required String userId});
 }

@@ -1,0 +1,27 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read, write: if owns(uid);
+    }
+
+    match /users/{uid}/{document=**} {
+      allow read, write: if owns(uid);
+    }
+
+    match /nutrition_profiles/{uid} {
+      allow read, write: if owns(uid);
+    }
+
+    // Shared recipe catalog: signed-in users may read, clients cannot publish.
+    match /recipes/{recipeId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+  }
+}
