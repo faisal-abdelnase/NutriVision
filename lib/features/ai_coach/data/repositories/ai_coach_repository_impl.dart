@@ -17,6 +17,25 @@ class AiCoachRepositoryImpl implements AiCoachRepository {
   });
 
   @override
+  Future<List<CoachConversation>> getCachedUserConversations({
+    required String userId,
+  }) async => localDataSource.getCachedUserConversations(userId: userId);
+
+  @override
+  Future<List<CoachMessage>> getCachedConversationHistory({
+    required String userId,
+    required String conversationId,
+  }) async => localDataSource.getCachedConversationMessages(
+    userId: userId,
+    conversationId: conversationId,
+  );
+
+  @override
+  Future<NutritionAdvice?> getCachedNutritionAdvice({
+    required String userId,
+  }) async => localDataSource.getCachedNutritionAdvice(userId: userId);
+
+  @override
   Future<CoachMessage> sendMessage({
     required String userId,
     required String conversationId,

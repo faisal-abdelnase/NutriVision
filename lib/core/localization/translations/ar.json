@@ -200,6 +200,8 @@
   "coachBadge": "مساعد التغذية",
   "coachSubtitle": "مساعدك الشخصي للتغذية، مبني على سجل وجباتك اليومي وملفك الغذائي",
   "coachNewSession": "إعادة ضبط الجلسة",
+  "coachPreviousConversations": "المحادثات السابقة",
+  "coachNoPreviousConversations": "لا توجد محادثات سابقة حتى الآن.",
   "coachNewConversationTitle": "محادثة جديدة",
   "coachInsights": "المؤشرات",
   "coachSignInRequired": "يرجى تسجيل الدخول للتحدث مع المدرب.",

@@ -6,6 +6,9 @@ class GetUserConversations {
 
   GetUserConversations(this.repository);
 
+  Future<List<CoachConversation>> cached({required String userId}) =>
+      repository.getCachedUserConversations(userId: userId);
+
   Future<List<CoachConversation>> call({
     required String userId,
     required int page,

@@ -201,6 +201,8 @@
   "coachBadge": "Nutrition Assistant",
   "coachSubtitle": "Your personalized nutrition assistant, grounded in your daily meal logs and profile",
   "coachNewSession": "Reset Session",
+  "coachPreviousConversations": "Previous conversations",
+  "coachNoPreviousConversations": "No previous conversations yet.",
   "coachNewConversationTitle": "New conversation",
   "coachInsights": "Insights",
   "coachSignInRequired": "Please sign in to chat with the coach.",

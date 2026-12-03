@@ -3,6 +3,17 @@ import '../entities/coach_conversation.dart';
 import '../entities/nutrition_advice.dart';
 
 abstract class AiCoachRepository {
+  Future<List<CoachConversation>> getCachedUserConversations({
+    required String userId,
+  });
+
+  Future<List<CoachMessage>> getCachedConversationHistory({
+    required String userId,
+    required String conversationId,
+  });
+
+  Future<NutritionAdvice?> getCachedNutritionAdvice({required String userId});
+
   Future<CoachMessage> sendMessage({
     required String userId,
     required String conversationId,

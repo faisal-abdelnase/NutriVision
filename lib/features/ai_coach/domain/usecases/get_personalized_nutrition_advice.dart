@@ -6,6 +6,9 @@ class GetPersonalizedNutritionAdvice {
 
   GetPersonalizedNutritionAdvice(this.repository);
 
+  Future<NutritionAdvice?> cached({required String userId}) =>
+      repository.getCachedNutritionAdvice(userId: userId);
+
   Future<NutritionAdvice> call({
     required String userId,
     required List<String> dietaryPreferences,

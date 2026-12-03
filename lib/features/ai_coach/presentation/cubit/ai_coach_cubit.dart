@@ -57,7 +57,30 @@ class AiCoachCubit extends Cubit<AiCoachState> {
     required String userId,
     bool includeArchived = false,
   }) async {
-    emit(state.copyWith(status: AiCoachStatus.loading, clearError: true));
+    emit(
+      state.copyWith(
+        status: AiCoachStatus.loading,
+        isLoadingConversations: true,
+        clearError: true,
+      ),
+    );
+
+    // Publish Hive data first so prior chats are available immediately/offline.
+    try {
+      final cached = await getUserConversations.cached(userId: userId);
+      emit(
+        state.copyWith(
+          conversations: cached
+              .where((item) => includeArchived || !item.isArchived)
+              .toList(),
+          status: cached.isEmpty
+              ? AiCoachStatus.loading
+              : AiCoachStatus.success,
+        ),
+      );
+    } catch (_) {
+      // The remote read below can still populate the screen.
+    }
 
     try {
       final result = await getUserConversations(
@@ -68,13 +91,21 @@ class AiCoachCubit extends Cubit<AiCoachState> {
       );
 
       emit(
-        state.copyWith(status: AiCoachStatus.success, conversations: result),
+        state.copyWith(
+          status: AiCoachStatus.success,
+          conversations: result,
+          isLoadingConversations: false,
+        ),
       );
     } catch (error) {
       emit(
         state.copyWith(
-          status: AiCoachStatus.failure,
-          errorMessage: error.toString(),
+          status: state.conversations.isNotEmpty
+              ? AiCoachStatus.success
+              : AiCoachStatus.failure,
+          isLoadingConversations: false,
+          errorMessage: state.conversations.isNotEmpty ? null : error.toString(),
+          clearError: state.conversations.isNotEmpty,
         ),
       );
     }
@@ -107,6 +138,8 @@ class AiCoachCubit extends Cubit<AiCoachState> {
         ),
       );
 
+      await loadCachedNutritionAdvice(userId: userId);
+
       return conversation;
     } catch (error) {
       emit(
@@ -136,7 +169,31 @@ class AiCoachCubit extends Cubit<AiCoachState> {
       ),
     );
 
+    try {
+      final cached = await getConversationHistory.cached(
+        userId: userId,
+        conversationId: conversation.id,
+      );
+      if (state.currentConversation?.id == conversation.id &&
+          cached.isNotEmpty) {
+        emit(
+          state.copyWith(
+            messages: _sorted(cached),
+            status: AiCoachStatus.success,
+            hasMoreMessages: cached.length >= pageSize,
+          ),
+        );
+      }
+    } catch (_) {}
     await loadHistory(userId: userId, conversationId: conversation.id, page: 1);
+    await loadCachedNutritionAdvice(userId: userId);
+  }
+
+  Future<void> loadCachedNutritionAdvice({required String userId}) async {
+    try {
+      final advice = await getNutritionAdvice.cached(userId: userId);
+      if (advice != null) emit(state.copyWith(nutritionAdvice: advice));
+    } catch (_) {}
   }
 
   Future<void> loadHistory({
@@ -179,9 +236,14 @@ class AiCoachCubit extends Cubit<AiCoachState> {
       if (state.currentConversation?.id != conversationId) return;
       emit(
         state.copyWith(
-          status: page == 1 ? AiCoachStatus.failure : state.status,
+          status: page == 1
+              ? (state.messages.isNotEmpty
+                  ? AiCoachStatus.success
+                  : AiCoachStatus.failure)
+              : state.status,
           isLoadingMore: false,
-          errorMessage: error.toString(),
+          errorMessage: state.messages.isNotEmpty ? null : error.toString(),
+          clearError: state.messages.isNotEmpty,
         ),
       );
     }

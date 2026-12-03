@@ -14,6 +14,7 @@ class AiCoachState {
   final bool isLoadingAdvice;
   final bool isLoadingMore;
   final bool hasMoreMessages;
+  final bool isLoadingConversations;
   final String? errorMessage;
 
   const AiCoachState({
@@ -26,6 +27,7 @@ class AiCoachState {
     this.isLoadingAdvice = false,
     this.isLoadingMore = false,
     this.hasMoreMessages = true,
+    this.isLoadingConversations = false,
     this.errorMessage,
   });
 
@@ -39,6 +41,7 @@ class AiCoachState {
     bool? isLoadingAdvice,
     bool? isLoadingMore,
     bool? hasMoreMessages,
+    bool? isLoadingConversations,
     String? errorMessage,
     bool clearCurrentConversation = false,
     bool clearNutritionAdvice = false,
@@ -58,6 +61,8 @@ class AiCoachState {
       isLoadingAdvice: isLoadingAdvice ?? this.isLoadingAdvice,
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
       hasMoreMessages: hasMoreMessages ?? this.hasMoreMessages,
+      isLoadingConversations:
+          isLoadingConversations ?? this.isLoadingConversations,
       errorMessage: clearError ? null : errorMessage ?? this.errorMessage,
     );
   }

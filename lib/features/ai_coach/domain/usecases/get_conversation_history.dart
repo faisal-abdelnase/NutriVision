@@ -6,6 +6,14 @@ class GetConversationHistory {
 
   GetConversationHistory(this.repository);
 
+  Future<List<CoachMessage>> cached({
+    required String userId,
+    required String conversationId,
+  }) => repository.getCachedConversationHistory(
+    userId: userId,
+    conversationId: conversationId,
+  );
+
   Future<List<CoachMessage>> call({
     required String userId,
     required String conversationId,
